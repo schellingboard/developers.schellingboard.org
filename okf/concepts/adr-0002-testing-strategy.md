@@ -6,7 +6,7 @@ path: /adr/0002-testing-strategy/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T19:29:38.913Z"
+  generated_at: "2026-12-01T21:03:30.822Z"
 ---
 # ADR 0002: Testing strategy
 

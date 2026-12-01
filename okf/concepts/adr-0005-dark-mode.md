@@ -6,7 +6,7 @@ path: /adr/0005-dark-mode/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T19:29:38.914Z"
+  generated_at: "2026-12-01T21:03:30.823Z"
 ---
 # ADR 0005: Dark mode via semantic tokens and a per-device cookie
 

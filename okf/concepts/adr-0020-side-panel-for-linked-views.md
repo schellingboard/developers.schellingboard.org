@@ -6,7 +6,7 @@ path: /adr/0020-side-panel-for-linked-views/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T19:29:38.920Z"
+  generated_at: "2026-12-01T21:03:30.829Z"
 ---
 # ADR 0020: A side panel for linked views
 

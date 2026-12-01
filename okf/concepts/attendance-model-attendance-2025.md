@@ -6,7 +6,7 @@ path: /attendance-model/attendance-2025/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T19:29:38.924Z"
+  generated_at: "2026-12-01T21:03:30.835Z"
 ---
 # Predicting session attendance from voting results
 

@@ -6,7 +6,7 @@ path: /adr/0011-change-log-and-jobs-loop/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T19:29:38.916Z"
+  generated_at: "2026-12-01T21:03:30.826Z"
 ---
 # ADR 0011: A change log and one jobs loop
 
