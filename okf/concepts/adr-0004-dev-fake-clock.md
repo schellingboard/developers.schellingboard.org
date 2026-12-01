@@ -6,7 +6,7 @@ path: /adr/0004-dev-fake-clock/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.429Z"
+  generated_at: "2026-12-01T19:29:38.914Z"
 ---
 # ADR 0004: Dev fake clock for time-traveling event phases
 

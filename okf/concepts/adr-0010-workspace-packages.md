@@ -6,7 +6,7 @@ path: /adr/0010-workspace-packages/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.431Z"
+  generated_at: "2026-12-01T19:29:38.916Z"
 ---
 # ADR 0010: Domain and contracts as workspace packages
 

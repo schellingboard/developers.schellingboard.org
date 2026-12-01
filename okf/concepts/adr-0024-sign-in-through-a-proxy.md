@@ -6,7 +6,7 @@ path: /adr/0024-sign-in-through-a-proxy/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.437Z"
+  generated_at: "2026-12-01T19:29:38.921Z"
 ---
 # ADR 0024: Sign-in through a proxy
 

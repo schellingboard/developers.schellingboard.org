@@ -36,11 +36,11 @@
     
     
 
-    <link id="site-favicon" rel="icon" href="../logo/favicon.svg?v=mx4f8gbv">
-    <link rel="stylesheet" href="../assets/css/docmd-main.css?v=mx4f8gbv">
+    <link id="site-favicon" rel="icon" href="../logo/favicon.svg?v=mx53cejg">
+    <link rel="stylesheet" href="../assets/css/docmd-main.css?v=mx53cejg">
     
-    <link rel="stylesheet" href="../assets/css/docmd-highlight-light.css?v=mx4f8gbv" id="hljs-light" >
-    <link rel="stylesheet" href="../assets/css/docmd-highlight-dark.css?v=mx4f8gbv" id="hljs-dark" disabled>
+    <link rel="stylesheet" href="../assets/css/docmd-highlight-light.css?v=mx53cejg" id="hljs-light" >
+    <link rel="stylesheet" href="../assets/css/docmd-highlight-dark.css?v=mx53cejg" id="hljs-dark" disabled>
     
     <script>/**
  * --------------------------------------------------------------------
@@ -127,11 +127,11 @@
 
 
 
-<link rel="stylesheet" href="../assets/css/docmd-git.css?v=mx4f8gbv" >
-<link rel="stylesheet" href="../assets/css/docmd-openapi.css?v=mx4f8gbv" >
+<link rel="stylesheet" href="../assets/css/docmd-git.css?v=mx53cejg" >
+<link rel="stylesheet" href="../assets/css/docmd-openapi.css?v=mx53cejg" >
 
     
-      <link rel="stylesheet" href="../assets/css/docmd-overrides.css?v=mx4f8gbv">
+      <link rel="stylesheet" href="../assets/css/docmd-overrides.css?v=mx53cejg">
     
     
   </head>
@@ -1738,7 +1738,7 @@
             <div class="content-layout">
               <div class="main-content">
                 <div class="docmd-breadcrumbs-row">
-                  <div id="docmd-raw-markdown" data-content="%23%20The%20public%20demo%0A%0A%5Bdemo.schellingboard.org%5D(https%3A%2F%2Fdemo.schellingboard.org)%20runs%20the%20app%20with%20the%20large%20seed%2C%20open%20to%0Aanyone%2C%20reset%20daily.%20It%20is%20a%20separate%20program%20and%20image%20that%20wraps%20the%20normal%20server%3B%20production%0Acode%20does%20not%20know%20about%20it%2C%20and%20an%20architecture%20rule%20stops%20anything%20but%20%60server%2Fdemo%2F%60%20and%20%60tests%2F%60%0Afrom%20importing%20it.%0A%0A%23%23%20Design%0A%0A-%20**Entry**%3A%20%60server%2Fdemo%2Fmain.ts%60%2C%20bundled%20to%20%60dist%2Fserver%2Fdemo.mjs%60.%20%60server%2Fmain.ts%60%20is%0A%20%20unchanged.%20The%20%60demo%60%20Dockerfile%20target%20adds%20it%20and%20the%20seed%20avatars%3B%20it%20is%20never%20published%20to%0A%20%20Docker%20Hub.%0A-%20**Seed**%3A%20the%20%60large%60%20profile%20from%20%60scripts%2Fseed%2Fseed.ts%60.%20No%20%60SITE_PASSWORD%60%2C%20no%20SMTP.%0A-%20**Marker**%3A%20the%20table%20%60demo_marker%60%20(created%20by%20demo%20code%2C%20not%20in%20the%20drizzle%20schema)%20records%20when%0A%20%20and%20by%20which%20version%20the%20database%20was%20seeded.%20Boot%20seeds%20an%20empty%20database%2C%20wipes%20and%20reseeds%20one%0A%20%20whose%20marker%20is%20older%20than%20the%20last%20scheduled%20reset%20or%20from%20another%20version%2C%20and%20refuses%20to%20start%0A%20%20on%20data%20without%20a%20marker.%0A-%20**Gate**%3A%20%60server%2Fdemo%2Fgate.ts%60%20is%20a%20Hono%20app%20in%20front%20of%20%60web.fetch%60.%20It%20answers%0A%20%20%60GET%20%2Fdemo%2Fstatus%60%2C%20adds%20%60X-Robots-Tag%3A%20noindex%60%2C%20and%20refuses%20credential%20changes%20and%20uploads%20with%0A%20%20%60site.featureDisabled%60%20(the%20SPA%20shows%20%22This%20is%20turned%20off%20on%20this%20site.%22).%0A-%20**Banner**%3A%20%60server%2Fdemo%2Fbanner.ts%60.%20The%20gate%20injects%20a%20warning%20bar%20into%20the%20SPA%20HTML%3A%20public%0A%20%20demo%2C%20reset%20countdown%2C%20the%20shared%20credentials%2C%20a%20link%20to%0A%20%20%5Bwhat%20works%20on%20the%20demo%5D(https%3A%2F%2Fgithub.com%2Fschellingboard%2Fschellingboard%2Fblob%2Fmain%2Fdocs%2Fpublic%2Fdemo.md)%2C%0A%20%20the%20abuse%20contact.%20Closing%20shrinks%20it%20to%20one%20line%20(warning%20and%20countdown)%20and%20is%20remembered%20in%0A%20%20%60sessionStorage%60%2C%20as%20most%20links%20load%20a%20new%20page%3B%20**Show%20info**%20expands%20it%20again.%20It%20sets%20the%20CSS%0A%20%20variable%20%60--top-inset%60%20to%20its%20visible%20height%3B%20the%20app&#039;s%20fixed%20bars%20take%20their%20offset%20from%20it.%0A%0A%23%23%20Daily%20reset%0A%0AThe%20process%20exits%20at%20%60SB_DEMO_RESET_AT%60%20(default%20%6003%3A00%60%20UTC).%20Fly&#039;s%20restart%20policy%20is%20%60always%60%0A(%60fly.toml%60)%2C%20so%20it%20comes%20back%2C%20deletes%20the%20database%20files%20and%20uploads%2C%20and%20reseeds.%20There%20is%20no%0Ain-place%20wipe%3A%20in-memory%20feed%2C%20snapshot%20and%20rate-limit%20state%20would%20go%20stale.%0A%0A%23%23%20Keeping%20the%20deny%20list%20current%0A%0ACredentials%20are%20denied%20for%20every%20account%2C%20because%20a%20visitor%20protecting%20a%20shared%20seeded%20name%20would%0Alock%20the%20others%20out.%20When%20you%20add%20an%20endpoint%20that%20sets%20a%20credential%20or%20accepts%20an%20upload%2C%20add%20it%20to%0A%60DENIED_OPERATIONS%60%20in%20%60server%2Fdemo%2Fgate.ts%60%20(paths%20spelled%20as%20in%20the%20OpenAPI%20document%2C%20with%20the%0A%60%2Fapi%2Fv1%60%20prefix).%20Bodies%20that%20only%20sometimes%20carry%20an%20upload%20(%60PUT%20%2Fapi%2Fv1%2Fadmin%2Fsettings%60%20with%20a%0Amap%2C%20%60PUT%20%2Fapi%2Fv1%2Fadmin%2Fguests%2F%7Bid%7D%60%20with%20a%20%60username%60)%20have%20their%20own%20checks%20in%20the%20same%20file.%20The%0Aadmin%20user%20form%20sends%20%60username%60%20only%20when%20edited%2C%20so%20other%20edits%20pass.%20Update%20%60docs%2Fpublic%2Fdemo.md%60%0Atoo%3A%20it%20lists%20the%20accounts%20and%20what%20is%20turned%20off.%0A%0A%23%23%20Testing%20and%20deployment%0A%0A%60make%20test-e2e-demo%60%20builds%20the%20%60demo%60%20target%2C%20starts%20it%20and%20runs%20%60tests%2Fe2e-demo%2F%60%3B%20it%20is%20not%20part%0Aof%20%60make%20prepush%60.%20Deployment%20and%20the%20%60demo%60%20workflow%20job%20are%20in%0A%5BReleasing%20a%20new%20version%5D(releasing.md)%3B%20how%20the%20Fly%20app%20was%20created%20is%20in%0A%5BOne-time%20Fly.io%20setup%20of%20the%20demo%5D(demo-fly-setup.md).%0A" style="display: none;"></div>
+                  <div id="docmd-raw-markdown" data-content="%23%20The%20public%20demo%0A%0A%5Bdemo.schellingboard.org%5D(https%3A%2F%2Fdemo.schellingboard.org)%20runs%20the%20app%20with%20the%20large%20seed%2C%20open%20to%0Aanyone%2C%20reset%20daily.%20It%20is%20a%20separate%20program%20and%20image%20that%20wraps%20the%20normal%20server%3B%20production%0Acode%20does%20not%20know%20about%20it%2C%20and%20an%20architecture%20rule%20stops%20anything%20but%20%60server%2Fdemo%2F%60%20and%20%60tests%2F%60%0Afrom%20importing%20it.%0A%0A%23%23%20Design%0A%0A-%20**Entry**%3A%20%60server%2Fdemo%2Fmain.ts%60%2C%20bundled%20to%20%60dist%2Fserver%2Fdemo.mjs%60.%20%60server%2Fmain.ts%60%20is%0A%20%20unchanged.%20The%20%60demo%60%20Dockerfile%20target%20adds%20it%20and%20the%20seed%20avatars%3B%20it%20is%20never%20published%20to%0A%20%20Docker%20Hub.%0A-%20**Seed**%3A%20the%20%60large%60%20profile%20from%20%60scripts%2Fseed%2Fseed.ts%60.%20No%20%60SITE_PASSWORD%60%2C%20no%20SMTP.%0A-%20**Marker**%3A%20the%20table%20%60demo_marker%60%20(created%20by%20demo%20code%2C%20not%20in%20the%20drizzle%20schema)%20records%20when%0A%20%20and%20by%20which%20version%20the%20database%20was%20seeded.%20Boot%20seeds%20an%20empty%20database%2C%20wipes%20and%20reseeds%20one%0A%20%20whose%20marker%20is%20older%20than%20the%20last%20scheduled%20reset%20or%20from%20another%20version%2C%20and%20refuses%20to%20start%0A%20%20on%20data%20without%20a%20marker.%0A-%20**Gate**%3A%20%60server%2Fdemo%2Fgate.ts%60%20is%20a%20Hono%20app%20in%20front%20of%20%60web.fetch%60.%20It%20answers%0A%20%20%60GET%20%2Fdemo%2Fstatus%60%2C%20adds%20%60X-Robots-Tag%3A%20noindex%60%2C%20and%20refuses%20credential%20changes%20and%20uploads%20with%0A%20%20%60site.featureDisabled%60%20(the%20SPA%20shows%20%22This%20is%20turned%20off%20on%20this%20site.%22).%0A-%20**Banner**%3A%20%60server%2Fdemo%2Fbanner.ts%60.%20The%20gate%20injects%20a%20warning%20bar%20into%20the%20SPA%20HTML%3A%20public%0A%20%20demo%2C%20reset%20countdown%2C%20the%20shared%20credentials%2C%20a%20link%20to%0A%20%20%5Bwhat%20works%20on%20the%20demo%5D(https%3A%2F%2Fgithub.com%2Fschellingboard%2Fschellingboard%2Fblob%2Fmain%2Fdocs%2Fpublic%2Fdemo.md)%2C%0A%20%20the%20abuse%20contact.%20Closing%20shrinks%20it%20to%20one%20line%20(warning%20and%20countdown)%20and%20is%20remembered%20in%0A%20%20%60sessionStorage%60%2C%20as%20most%20links%20load%20a%20new%20page%3B%20**Show%20info**%20expands%20it%20again.%20It%20sets%20the%20CSS%0A%20%20variable%20%60--top-inset%60%20to%20its%20visible%20height%3B%20the%20app&#039;s%20fixed%20bars%20take%20their%20offset%20from%20it.%0A%0A%23%23%20Daily%20reset%0A%0AThe%20process%20exits%20at%20%60SB_DEMO_RESET_AT%60%20(default%20%6003%3A00%60%20UTC).%20Fly&#039;s%20restart%20policy%20is%20%60always%60%0A(%60fly.toml%60)%2C%20so%20it%20comes%20back%2C%20deletes%20the%20database%20files%20and%20uploads%2C%20and%20reseeds.%20There%20is%20no%0Ain-place%20wipe%3A%20in-memory%20feed%2C%20snapshot%20and%20rate-limit%20state%20would%20go%20stale.%0A%0A%23%23%20Keeping%20the%20deny%20list%20current%0A%0ACredentials%20are%20denied%20for%20every%20account%2C%20because%20a%20visitor%20protecting%20a%20shared%20seeded%20name%20would%0Alock%20the%20others%20out.%20When%20you%20add%20an%20endpoint%20that%20sets%20a%20credential%20or%20accepts%20an%20upload%2C%20add%20it%20to%0A%60DENIED_OPERATIONS%60%20in%20%60server%2Fdemo%2Fgate.ts%60%20(paths%20spelled%20as%20in%20the%20OpenAPI%20document%2C%20with%20the%0A%60%2Fapi%2Fv1%60%20prefix).%20Bodies%20that%20only%20sometimes%20carry%20an%20upload%20(%60PUT%20%2Fapi%2Fv1%2Fadmin%2Fsettings%60%20with%20a%0Amap%2C%20%60PUT%20%2Fapi%2Fv1%2Fadmin%2Fguests%2F%7Bid%7D%60%20with%20a%20%60username%60)%20have%20their%20own%20checks%20in%20the%20same%20file.%20The%0Aadmin%20user%20form%20sends%20%60username%60%20only%20when%20edited%2C%20so%20other%20edits%20pass.%20Update%20%60docs%2Fpublic%2Fdemo.md%60%0Atoo%3A%20it%20lists%20the%20accounts%20and%20what%20is%20turned%20off.%0A%0A%23%23%20Testing%20and%20deployment%0A%0A%60make%20test-e2e-demo%60%20builds%20the%20%60demo%60%20target%2C%20starts%20it%20and%20runs%20%60tests%2Fe2e-demo%2F%60%3B%20it%20is%20not%20part%0Aof%20%60make%20prepush%60%2C%20but%20the%20%60Nightly%20E2E%60%20workflow%20runs%20it%20against%20%60main%60%20every%20night.%20Deployment%20and%0Athe%20%60demo%60%20workflow%20job%20are%20in%20%5BReleasing%20a%20new%20version%5D(releasing.md)%3B%20how%20the%20Fly%20app%20was%20created%0Ais%20in%20%5BOne-time%20Fly.io%20setup%20of%20the%20demo%5D(demo-fly-setup.md).%0A" style="display: none;"></div>
                   
                     <div class="docmd-breadcrumbs-spacer"></div>
                   
@@ -1836,9 +1836,9 @@ admin user form sends <code>username</code> only when edited, so other edits pas
 too: it lists the accounts and what is turned off.</p>
 <h2 id="the-public-demo-testing-and-deployment" class="docmd-heading"><a href="#the-public-demo-testing-and-deployment" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Testing and deployment</h2>
 <p><code>make test-e2e-demo</code> builds the <code>demo</code> target, starts it and runs <code>tests/e2e-demo/</code>; it is not part
-of <code>make prepush</code>. Deployment and the <code>demo</code> workflow job are in
-<a href="../releasing/">Releasing a new version</a>; how the Fly app was created is in
-<a href="../demo-fly-setup/">One-time Fly.io setup of the demo</a>.</p>
+of <code>make prepush</code>, but the <code>Nightly E2E</code> workflow runs it against <code>main</code> every night. Deployment and
+the <code>demo</code> workflow job are in <a href="../releasing/">Releasing a new version</a>; how the Fly app was created
+is in <a href="../demo-fly-setup/">One-time Fly.io setup of the demo</a>.</p>
 
                 
                   <div class="page-navigation">
@@ -1932,17 +1932,32 @@ of <code>make prepush</code>. Deployment and the <code>demo</code> workflow job 
             <div class="page-footer-actions">
               
               
-                <span class="git-last-updated" data-timestamp="1795719259000">
+                <span class="git-last-updated" data-timestamp="1796151668000">
                   <svg class="git-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <polyline points="12 6 12 12 16 14"></polyline>
                   </svg>
                   <span class="git-label">Last updated:</span>
-                  <span class="git-time" data-timestamp="1795719259000"></span>
+                  <span class="git-time" data-timestamp="1796151668000"></span>
                   
                   <div class="git-commit-tooltip" role="tooltip">
                     <div class="git-tooltip-title">Recent commits</div>
                     <ul class="git-commit-list">
+                      
+                        <li class="git-commit-item">
+                          <div class="git-commit-avatar" title="Omar Kohl">
+                            
+                              OK
+                            
+                          </div>
+                          <div class="git-commit-details">
+                            <div class="git-commit-message" title="ci: run E2E against the server and demo images nightly">ci: run E2E against the server and de...</div>
+                            <div class="git-commit-meta">
+                              <span class="git-commit-author">Omar Kohl</span>
+                              <span class="git-commit-date" data-timestamp="1796151668000"></span>
+                            </div>
+                          </div>
+                        </li>
                       
                         <li class="git-commit-item">
                           <div class="git-commit-avatar" title="Omar Kohl">
@@ -1986,16 +2001,16 @@ of <code>make prepush</code>. Deployment and the <code>demo</code> workflow job 
       </div>
       
       
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.1","buildTime":"2026-12-01T08:14:40.639Z","buildDate":"2026-12-01","buildYear":"2026","gitCommit":"b8ef59bf","gitBranch":"main"},"DOCMD_VERSION":"0.10.1","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-01","GIT_COMMIT":"b8ef59bf","GIT_BRANCH":"main","git":{"commit":"b8ef59bf","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"The public demo","slug":"/demo/","path":"demo/index.html"},"frontmatter":{"title":"The public demo","_git":{"lastUpdated":"2026-11-26T18:54:19.000Z","lastUpdatedTimestamp":1795719259000,"commits":[{"hash":"19ad2e3726a27076c178a991375d91d1f1a6c30c","shortHash":"19ad2e37","author":"Omar Kohl","timestamp":1795719259000,"date":"2026-11-26T18:54:19.000Z","message":"docs: document the public demo","avatarUrl":""}]}}};</script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.1","buildTime":"2026-12-01T19:29:35.721Z","buildDate":"2026-12-01","buildYear":"2026","gitCommit":"6c22ea55","gitBranch":"main"},"DOCMD_VERSION":"0.10.1","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-01","GIT_COMMIT":"6c22ea55","GIT_BRANCH":"main","git":{"commit":"6c22ea55","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"The public demo","slug":"/demo/","path":"demo/index.html"},"frontmatter":{"title":"The public demo","_git":{"lastUpdated":"2026-12-01T19:01:08.000Z","lastUpdatedTimestamp":1796151668000,"commits":[{"hash":"6c22ea556288e3eeccc969e5558f8222e193eaa5","shortHash":"6c22ea55","author":"Omar Kohl","timestamp":1796151668000,"date":"2026-12-01T19:01:08.000Z","message":"ci: run E2E against the server and demo images nightly","avatarUrl":""},{"hash":"19ad2e3726a27076c178a991375d91d1f1a6c30c","shortHash":"19ad2e37","author":"Omar Kohl","timestamp":1795719259000,"date":"2026-11-26T18:54:19.000Z","message":"docs: document the public demo","avatarUrl":""}]}}};</script>
       
-      <script src="../assets/js/docmd-runtime.js?v=mx4f8gbv"></script>
-      <script src="../assets/js/docmd-main.js?v=mx4f8gbv"></script>
+      <script src="../assets/js/docmd-runtime.js?v=mx53cejg"></script>
+      <script src="../assets/js/docmd-main.js?v=mx53cejg"></script>
       
-      <script src="../assets/js/docmd-git.js?v=mx4f8gbv"></script>
-      <script src="../assets/js/docmd-image-lightbox.js?v=mx4f8gbv" ></script>
-<script src="../assets/js/vendor/minisearch.js?v=mx4f8gbv" ></script>
-<script src="../assets/js/docmd-search.js?v=mx4f8gbv" ></script>
-<script src="../assets/js/docmd-git.js?v=mx4f8gbv" ></script>
+      <script src="../assets/js/docmd-git.js?v=mx53cejg"></script>
+      <script src="../assets/js/docmd-image-lightbox.js?v=mx53cejg" ></script>
+<script src="../assets/js/vendor/minisearch.js?v=mx53cejg" ></script>
+<script src="../assets/js/docmd-search.js?v=mx53cejg" ></script>
+<script src="../assets/js/docmd-git.js?v=mx53cejg" ></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-show-confidence="false" data-show-filters="true"
@@ -2073,7 +2088,7 @@ of <code>make prepush</code>. Deployment and the <code>demo</code> workflow job 
 <script>window.__git_config={"repo":null,"branch":"main","editLink":false,"lastUpdated":true,"commitHistory":true,"maxCommits":5,"dateFormat":"relative"};window.__git_i18n={"lastUpdated":"Last updated","recentCommits":"Recent commits","viewCommitHistory":"View commit history","editOnGitHub":"Edit on GitHub","editOnGitLab":"Edit on GitLab","editOnBitbucket":"Edit on Bitbucket","editThisPage":"Edit this page","justNow":"just now","minutesAgo":"{n}m ago","hoursAgo":"{n}h ago","daysAgo":"{n}d ago"}</script>
       
         <script
-          src="../assets/js/likec4-embed.js?v=mx4f8gbv"></script>
+          src="../assets/js/likec4-embed.js?v=mx53cejg"></script>
         
       
       

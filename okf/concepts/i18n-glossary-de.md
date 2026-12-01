@@ -6,7 +6,7 @@ path: /i18n-glossary-de/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.442Z"
+  generated_at: "2026-12-01T19:29:38.927Z"
 ---
 # German glossary
 

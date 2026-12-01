@@ -4453,9 +4453,9 @@ too: it lists the accounts and what is turned off.
 ## Testing and deployment
 
 `make test-e2e-demo` builds the `demo` target, starts it and runs `tests/e2e-demo/`; it is not part
-of `make prepush`. Deployment and the `demo` workflow job are in
-[Releasing a new version](releasing.md); how the Fly app was created is in
-[One-time Fly.io setup of the demo](demo-fly-setup.md).
+of `make prepush`, but the `Nightly E2E` workflow runs it against `main` every night. Deployment and
+the `demo` workflow job are in [Releasing a new version](releasing.md); how the Fly app was created
+is in [One-time Fly.io setup of the demo](demo-fly-setup.md).
 
 
 ---
@@ -5628,7 +5628,7 @@ minor release, so `v3.2.1` republishes the `3.2` documentation.
 - [ ] `make dump-release-db VERSION=vX.Y.Z` run
 - [ ] Screenshots checked, recaptured where the UI changed
 - [ ] Release commit merged to `main`
-- [ ] Optional: `make test-e2e-docker` on the release commit
+- [ ] `Nightly E2E` green on the release commit (`gh workflow run nightly-e2e.yml` if it is older)
 - [ ] Tag pushed (point of no return)
 - [ ] Release workflow green
 - [ ] Changelog and in-app notes reopened
@@ -5673,9 +5673,9 @@ minor release, so `v3.2.1` republishes the `3.2` documentation.
    #      git push origin v3.0.0
    ```
 
-   Optionally run `make test-e2e-docker` on the release commit first. The workflow runs it too and
-   publishes nothing if it fails; running it locally only lets you fix a failure before the tag is
-   public.
+   First check that `Nightly E2E` is green on the release commit, or start it with
+   `gh workflow run nightly-e2e.yml`. The release workflow runs the same tests and publishes nothing
+   if they fail, but a failure found before the tag is public is easier to fix.
 
 3. **Watch the release workflow.** It takes about fifteen minutes, mostly E2E against the image.
 
@@ -6421,9 +6421,9 @@ bun set-env.ts test bash scripts/e2e-docker.sh tests/e2e/proposals.spec.ts
 
 It is not part of `make prepush` — it builds an image and takes a few minutes. The release workflow
 runs it against the image it is about to publish and refuses to publish if it fails (see
-[Releasing a New Version](releasing.md)), so the reason to run it by hand is a change to the
-`Dockerfile`, the server bundle, or anything touching paths, uploads or migrations — well before a
-release rather than at one.
+[Releasing a New Version](releasing.md)), and the `Nightly E2E` workflow runs it against `main`. Run
+it by hand after a change to the `Dockerfile`, the server bundle, or anything touching paths,
+uploads or migrations, to find a break before the merge rather than the next night.
 
 What it does, and why each piece is there:
 
@@ -6580,6 +6580,9 @@ flakiness, not to start failing on it.
 - A cross-test invariant that only a comment states ("no other test votes on this proposal") is
   enforced by nothing. Put it in the seed or the fixture where it can be relied on, or write the
   assertion so it does not need the invariant
+- `toContainText` and `toHaveText` read `textContent`, which includes hidden elements. To check that
+  the user does not see a text, assert `toBeHidden()` on `getByText(...)`, and show first that the
+  same locator was visible
 - Nothing a page does in an effect is covered by an assertion the server render already satisfies.
   `toHaveCount(0)` on something the markup never contained passes instantly, and a click on a
   server-rendered control satisfies every actionability check a moment before React attaches its

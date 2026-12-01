@@ -6,7 +6,7 @@ path: /demo/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.441Z"
+  generated_at: "2026-12-01T19:29:38.926Z"
 ---
 # The public demo
 
@@ -54,6 +54,6 @@ too: it lists the accounts and what is turned off.
 ## Testing and deployment
 
 `make test-e2e-demo` builds the `demo` target, starts it and runs `tests/e2e-demo/`; it is not part
-of `make prepush`. Deployment and the `demo` workflow job are in
-[Releasing a new version](releasing.md); how the Fly app was created is in
-[One-time Fly.io setup of the demo](demo-fly-setup.md).
+of `make prepush`, but the `Nightly E2E` workflow runs it against `main` every night. Deployment and
+the `demo` workflow job are in [Releasing a new version](releasing.md); how the Fly app was created
+is in [One-time Fly.io setup of the demo](demo-fly-setup.md).

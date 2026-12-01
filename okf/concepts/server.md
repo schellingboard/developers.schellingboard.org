@@ -6,7 +6,7 @@ path: /server/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.444Z"
+  generated_at: "2026-12-01T19:29:38.929Z"
 ---
 # The server and the API
 

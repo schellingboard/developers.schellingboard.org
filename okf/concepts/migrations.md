@@ -6,7 +6,7 @@ path: /migrations/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.443Z"
+  generated_at: "2026-12-01T19:29:38.928Z"
 ---
 # Database Migrations
 

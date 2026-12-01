@@ -6,7 +6,7 @@ path: /adr/0018-api-review-for-5-0/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.434Z"
+  generated_at: "2026-12-01T19:29:38.919Z"
 ---
 # ADR 0018: The API review for 5.0.0
 

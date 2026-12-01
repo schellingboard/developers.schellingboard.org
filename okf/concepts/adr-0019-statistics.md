@@ -6,7 +6,7 @@ path: /adr/0019-statistics/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.435Z"
+  generated_at: "2026-12-01T19:29:38.919Z"
 ---
 # ADR 0019: Statistics in the admin
 

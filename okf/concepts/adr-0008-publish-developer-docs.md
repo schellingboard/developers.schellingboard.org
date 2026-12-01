@@ -6,7 +6,7 @@ path: /adr/0008-publish-developer-docs/
 updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T08:14:43.430Z"
+  generated_at: "2026-12-01T19:29:38.915Z"
 ---
 # ADR 0008: Publish the developer docs at developers.schellingboard.org
 
