@@ -3,10 +3,10 @@ type: concept
 title: "The web app (`apps/web`)"
 source: "https://developers.schellingboard.org/web-app/"
 path: /web-app/
-updated: 2026-11-27
+updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-27T08:44:10.523Z"
+  generated_at: "2026-12-01T08:14:43.446Z"
 ---
 # The web app (`apps/web`)
 

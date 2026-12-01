@@ -3,10 +3,10 @@ type: concept
 title: "The server and the API"
 source: "https://developers.schellingboard.org/server/"
 path: /server/
-updated: 2026-11-27
+updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-27T08:44:10.522Z"
+  generated_at: "2026-12-01T08:14:43.444Z"
 ---
 # The server and the API
 

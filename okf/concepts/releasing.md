@@ -3,10 +3,10 @@ type: concept
 title: "Releasing a New Version"
 source: "https://developers.schellingboard.org/releasing/"
 path: /releasing/
-updated: 2026-11-27
+updated: 2026-12-01
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-11-27T08:44:10.521Z"
+  generated_at: "2026-12-01T08:14:43.443Z"
 ---
 # Releasing a New Version
 
