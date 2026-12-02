@@ -3,10 +3,10 @@ type: concept
 title: "Database Migrations"
 source: "https://developers.schellingboard.org/migrations/"
 path: /migrations/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.840Z"
+  generated_at: "2026-12-02T19:27:06.054Z"
 ---
 # Database Migrations
 

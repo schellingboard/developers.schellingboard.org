@@ -3,10 +3,10 @@ type: concept
 title: "Changelog and release notes"
 source: "https://developers.schellingboard.org/changelog/"
 path: /changelog/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.835Z"
+  generated_at: "2026-12-02T19:27:06.052Z"
 ---
 # Changelog and release notes
 

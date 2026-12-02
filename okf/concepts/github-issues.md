@@ -3,10 +3,10 @@ type: concept
 title: "Creating and Reading GitHub Issues"
 source: "https://developers.schellingboard.org/github-issues/"
 path: /github-issues/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.838Z"
+  generated_at: "2026-12-02T19:27:06.054Z"
 ---
 # Creating and Reading GitHub Issues
 

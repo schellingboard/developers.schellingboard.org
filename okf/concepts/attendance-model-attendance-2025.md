@@ -3,10 +3,10 @@ type: concept
 title: "Predicting session attendance from voting results"
 source: "https://developers.schellingboard.org/attendance-model/attendance-2025/"
 path: /attendance-model/attendance-2025/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.835Z"
+  generated_at: "2026-12-02T19:27:06.052Z"
 ---
 # Predicting session attendance from voting results
 

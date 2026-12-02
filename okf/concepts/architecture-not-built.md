@@ -3,10 +3,10 @@ type: concept
 title: "Not built"
 source: "https://developers.schellingboard.org/architecture/not-built/"
 path: /architecture/not-built/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.834Z"
+  generated_at: "2026-12-02T19:27:06.051Z"
 ---
 # Not built
 

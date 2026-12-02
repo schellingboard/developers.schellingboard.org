@@ -3,10 +3,10 @@ type: concept
 title: "German glossary"
 source: "https://developers.schellingboard.org/i18n-glossary-de/"
 path: /i18n-glossary-de/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.839Z"
+  generated_at: "2026-12-02T19:27:06.054Z"
 ---
 # German glossary
 

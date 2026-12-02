@@ -3,10 +3,10 @@ type: concept
 title: "One-time Fly.io setup of the demo"
 source: "https://developers.schellingboard.org/demo-fly-setup/"
 path: /demo-fly-setup/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.836Z"
+  generated_at: "2026-12-02T19:27:06.053Z"
 ---
 # One-time Fly.io setup of the demo
 

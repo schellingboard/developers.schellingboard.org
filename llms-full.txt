@@ -2405,10 +2405,12 @@ amends [ADR 0016](0016-remaining-screen-families.md) point 4.
    rows.
 3. **Old cookies are not honoured.** The `open.` and `verified.` values read as no identity, so the
    upgrade signs everyone out once. The release notes say so; organizers upgrade between events.
-4. **Credentials:** password, emailed login code, reset link, join link. Email is optional per
-   person, since a deployment need not send mail. A person may hold an optional unique `username`;
-   password sign-in takes the email or the username. The password hash stays scrypt (`node:crypto`,
-   no native module);
+4. **Credentials:** password, emailed login code, password link, join link. A password (reset) link
+   sets one person's password once and signs no one in: the person asks for it by email (30 min), or
+   an admin mails or copies it (24 h). A new one ends the previous. Email is optional per person,
+   since a deployment need not send mail. A person may hold an optional unique `username`; password
+   sign-in takes the email or the username. The password hash stays scrypt (`node:crypto`, no native
+   module);
    [05](https://github.com/schellingboard/schellingboard/blob/fb2a2cba1d05ab0421aee2985bc0d75db3c41323/docs/dev/target-architecture/05-security.md)
    says argon2id and is updated. The stored format (`scrypt$salt$key`) holds no cost parameters; it
    will carry N/r/p so cost can rise later. Passkeys and API tokens wait for a later plan.
@@ -2426,24 +2428,32 @@ amends [ADR 0016](0016-remaining-screen-families.md) point 4.
    place (session fixation). A reset link changes nothing until the new password is set, so a
    request for someone else's address locks no one out. Setting or resetting a password revokes the
    person's other rows.
-7. **Roles:** `siteAdmin` on the guest. The actor is admin only through a verified session of a site
-   admin. The role protects the name, and a site admin cannot remove the protection. Changes an
-   admin makes record which admin. The `organizer` participation role waits for a later plan; what
-   an organizer may do per event is a product question of its own.
+7. **Roles:** `siteAdmin` on the guest. The actor is admin only through a session of a site admin
+   that a password or an emailed code made. This is an allowlist, so a later sign-in method is not
+   admin by default. **Links never give admin rights:** join links do not expire and people forward
+   them, so a link session of a site admin is a normal attendee session. (The sign-in proxy gives
+   the role by its own setting, [ADR 0024](0024-sign-in-through-a-proxy.md).) The role protects the
+   name, and a site admin cannot remove the protection. **A site admin's password changes only
+   through a password link or with the old password:** no session sets a first one or replaces it.
+   While granting the role, an admin can reset the password in the same step: it is removed and the
+   person's sessions end, so a password of unknown origin never gives admin rights. Changes an admin
+   makes record which admin. The `organizer` participation role waits for a later plan; what an
+   organizer may do per event is a product question of its own.
 8. **Admin bootstrap.** `ADMIN_PASSWORD` and the admin cookie go; the admin UI is always on. While
    no site admin exists, the server logs a single-use bootstrap link at start (hashed, 24 h; a new
    start replaces it), and a script prints a new one for recovery. The bootstrap page signs the
-   visitor in as a chosen or new guest, asks for a username and a password, and grants the role. A
-   set `ADMIN_PASSWORD` only logs a deprecation warning. The admin users screen grants and revokes
-   the role, never for the last one.
+   visitor in as a chosen or new guest, asks for a username and a password, and grants the role. The
+   session counts as a password sign-in. A set `ADMIN_PASSWORD` only logs a deprecation warning. The
+   admin users screen grants and revokes the role, never for the last one.
 9. **Join links** are personal: one per guest per event, with no expiry. A link signs its person in
-   (verified) and joins the event while that person has set no password since the link was made.
-   After that it asks for a sign-in as that person, then joins the event. An admin makes a new link
-   for one person (to copy into a messenger) or mails new links to all or selected participants with
-   an email; a new link ends the person's previous one for that event, and the person is emailed
-   that a new link exists, so a scam to get someone's link is noticed. A new link is also the
-   recovery when a person without email forgets the password. `/join/{token}` in the SPA exchanges
-   the token, replaces the history entry and opens the event. A QR sheet waits.
+   (verified) and joins the event while that person has no password and is no site admin. Otherwise
+   it asks for a sign-in as that person, then joins the event. An admin makes a new link for one
+   person (to copy into a messenger) or mails new links to all or selected participants with an
+   email; a new link ends the person's previous one for that event, and the person is emailed that a
+   new link exists, so a scam to get someone's link is noticed. A join link never replaces a
+   password: only the old password or a password link does, so recovery without email is a password
+   link from an admin. `/join/{token}` in the SPA exchanges the token, replaces the history entry
+   and opens the event. A QR sheet waits.
 10. **Acting: identity mode** is a column on events, `open` (picking a name is enough) or
     `verified`. Existing events migrate to `open` (behaviour unchanged); new events default to
     `verified` (product decision, 08). A person is protected if they chose it, are a site admin, or
@@ -2599,7 +2609,8 @@ Benefit and who breaks are given for each change. Since `/api/v1` is unreleased,
     `GET /site` so the SPA can hide what needs mail. `GET /me/credentials` gains `hasEmail` and
     `canSetPassword`; `POST /me/credentials/password` may now replace a password (409
     `auth.passwordSet` otherwise), but only for a join-link login where no mail can reset it. These
-    land in 5.0.0, before the policy applies.
+    land in 5.0.0, before the policy applies. (That exception is gone again:
+    [ADR 0017](0017-identity-and-roles.md) point 9.)
 
 ### What the unbuilt designs need
 
@@ -3129,7 +3140,8 @@ proxy, it can send the header itself and become any person.
 
 1. **Admin settings, not environment variables.** A "Sign-in through a proxy" card in the site
    settings holds every option below. It is off by default. The settings live in the database, like
-   the other site settings.
+   the other site settings. The one exception is `SB_DISABLE_PROXY_SIGN_IN=1`, an emergency switch
+   that makes the server ignore the proxy, so a wrong setting cannot lock everyone out for good.
 2. **The header names an email.** The admin gives the header name. The app refuses names that carry
    something else: `Cookie`, `Authorization`, `Host`, `Forwarded`, `X-Forwarded-For`, and
    `X-SchellingBoard-Proxy-Secret`. The value is matched case-insensitively against the private
@@ -3162,7 +3174,8 @@ proxy, it can send the header itself and become any person.
    site admin.
 8. **Site admins are excluded by default.** An option lets a `proxy` actor carry the site-admin
    role. Without it, a site admin behind the proxy is signed in as a normal person and signs in with
-   a password to administer.
+   a password or an emailed code to administer. The login page accepts this from them only, and for
+   their own account only.
 9. **Unknown email.** By default, the request continues without identity, and the app shows a notice
    that this site has no person with that email. An option creates the person. The name comes from
    an optional name header (Authelia's `Remote-Name`, oauth2-proxy's
@@ -5885,29 +5898,32 @@ spent or expired password or code, indistinguishable on purpose), `auth.tooManyA
 applies only with `SB_TRUSTED_PROXIES` set; its burst is `SB_AUTH_RATE_BURST` (default 30), and
 sign-out is not limited. The SPA's sign-in screens call these routes.
 
-Credentials (`people/application/credentials.ts`): `POST /auth/reset-link` emails a reset link
+Credentials (`people/application/credentials.ts`): `POST /auth/reset-link` emails a password link
 (`auth.linkRecentlySent`), `POST /auth/reset` sets the password and protects the name without
-signing anyone in, `PUT /me/credentials/password`, `POST /me/credentials/unprotect` and
-`PUT /me/credentials/username` need the acting session and, where protected, its verified level.
-`/auth/login` also takes an `identifier` (email or lowercase username) for `guestId`; an unknown one
-answers `auth.credentialWrong`. `GET /me/login-sessions` lists the guest's sessions and
-`DELETE /me/login-sessions/{id}` ends one (`loginSession.notFound`). Also `username.taken`,
-`auth.notProtected`.
+signing anyone in. An admin makes the same link, valid 24 h
+(`people/application/password-links.ts`): `POST /admin/guests/{id}/password-link` returns the token
+once, and `.../password-link/mail` mails it. Further, `PUT /me/credentials/password`,
+`POST /me/credentials/unprotect` and `PUT /me/credentials/username` need the acting session and,
+where protected, its verified level. `/auth/login` also takes an `identifier` (email or lowercase
+username) for `guestId`; an unknown one answers `auth.credentialWrong`. `GET /me/login-sessions`
+lists the guest's sessions and `DELETE /me/login-sessions/{id}` ends one (`loginSession.notFound`).
+Also `username.taken`, `auth.notProtected`.
 
 Site admins ([ADR 0017](adr/0017-identity-and-roles.md) point 7, 8): `guests.site_admin`;
 `actor.admin` is also true for a verified session of one (`SessionLookup.siteAdmin`), and the role
 makes the guest read as protected (`isProtected` in the guests repository).
-`PUT /admin/guests/{id}/site-admin` never removes the last one (`siteAdmin.last`, also on delete).
-`bootstrap_tokens` holds the hash of one 24 h link, logged at start by `server/bootstrap-link.ts`
-while no site admin exists (`SB_BOOTSTRAP_LINK=1` forces one); `POST /auth/bootstrap` spends it
+`PUT /admin/guests/{id}/site-admin` never removes the last one (`siteAdmin.last`, also on delete);
+granting with `resetPassword` also removes the password and ends the sessions. `bootstrap_tokens`
+holds the hash of one 24 h link, logged at start by `server/bootstrap-link.ts` while no site admin
+exists (`SB_BOOTSTRAP_LINK=1` forces one); `POST /auth/bootstrap` spends it
 (`people/application/bootstrap.ts`).
 
 Join links ([ADR 0017](adr/0017-identity-and-roles.md) point 9): `join_tokens` (hash, guest, event,
-created; one per guest and event, no expiry) and `guests.password_set_at`, which `setAuthProtection`
-stamps when the hash changes. `POST /auth/join` signs in and joins while the password predates the
-link; later it answers `joined: false` unless the browser is already verified as that guest
-(`people/application/join-links.ts`). `POST /admin/events/{id}/guests/{guestId}/join-link` returns
-the token once; `POST /admin/events/{id}/join-links/mail` mails new links.
+created; one per guest and event, no expiry). `POST /auth/join` signs in and joins a guest who has
+no password and is no site admin; otherwise it answers `joined: false` unless the browser is already
+verified as that guest (`people/application/join-links.ts`).
+`POST /admin/events/{id}/guests/{guestId}/join-link` returns the token once;
+`POST /admin/events/{id}/join-links/mail` mails new links.
 
 ## The feed and the snapshot
 

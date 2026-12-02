@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0021: Create and edit forms open in the side panel"
 source: "https://developers.schellingboard.org/adr/0021-forms-in-the-side-panel/"
 path: /adr/0021-forms-in-the-side-panel/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.830Z"
+  generated_at: "2026-12-02T19:27:06.049Z"
 ---
 # ADR 0021: Create and edit forms open in the side panel
 

@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0024: Sign-in through a proxy"
 source: "https://developers.schellingboard.org/adr/0024-sign-in-through-a-proxy/"
 path: /adr/0024-sign-in-through-a-proxy/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.831Z"
+  generated_at: "2026-12-02T19:27:06.050Z"
 ---
 # ADR 0024: Sign-in through a proxy
 
@@ -30,7 +30,8 @@ proxy, it can send the header itself and become any person.
 
 1. **Admin settings, not environment variables.** A "Sign-in through a proxy" card in the site
    settings holds every option below. It is off by default. The settings live in the database, like
-   the other site settings.
+   the other site settings. The one exception is `SB_DISABLE_PROXY_SIGN_IN=1`, an emergency switch
+   that makes the server ignore the proxy, so a wrong setting cannot lock everyone out for good.
 2. **The header names an email.** The admin gives the header name. The app refuses names that carry
    something else: `Cookie`, `Authorization`, `Host`, `Forwarded`, `X-Forwarded-For`, and
    `X-SchellingBoard-Proxy-Secret`. The value is matched case-insensitively against the private
@@ -63,7 +64,8 @@ proxy, it can send the header itself and become any person.
    site admin.
 8. **Site admins are excluded by default.** An option lets a `proxy` actor carry the site-admin
    role. Without it, a site admin behind the proxy is signed in as a normal person and signs in with
-   a password to administer.
+   a password or an emailed code to administer. The login page accepts this from them only, and for
+   their own account only.
 9. **Unknown email.** By default, the request continues without identity, and the app shows a notice
    that this site has no person with that email. An option creates the person. The name comes from
    an optional name header (Authelia's `Remote-Name`, oauth2-proxy's

@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0020: A side panel for linked views"
 source: "https://developers.schellingboard.org/adr/0020-side-panel-for-linked-views/"
 path: /adr/0020-side-panel-for-linked-views/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.829Z"
+  generated_at: "2026-12-02T19:27:06.049Z"
 ---
 # ADR 0020: A side panel for linked views
 

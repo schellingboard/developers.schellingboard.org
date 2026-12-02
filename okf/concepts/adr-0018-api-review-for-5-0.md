@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0018: The API review for 5.0.0"
 source: "https://developers.schellingboard.org/adr/0018-api-review-for-5-0/"
 path: /adr/0018-api-review-for-5-0/
-updated: 2026-12-01
+updated: 2026-12-02
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-01T21:03:30.828Z"
+  generated_at: "2026-12-02T19:27:06.048Z"
 ---
 # ADR 0018: The API review for 5.0.0
 
@@ -110,7 +110,8 @@ Benefit and who breaks are given for each change. Since `/api/v1` is unreleased,
     `GET /site` so the SPA can hide what needs mail. `GET /me/credentials` gains `hasEmail` and
     `canSetPassword`; `POST /me/credentials/password` may now replace a password (409
     `auth.passwordSet` otherwise), but only for a join-link login where no mail can reset it. These
-    land in 5.0.0, before the policy applies.
+    land in 5.0.0, before the policy applies. (That exception is gone again:
+    [ADR 0017](0017-identity-and-roles.md) point 9.)
 
 ### What the unbuilt designs need
 
