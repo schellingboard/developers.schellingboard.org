@@ -3,10 +3,10 @@ type: concept
 title: "Statistics in the admin: later"
 source: "https://developers.schellingboard.org/statistics-proposal/"
 path: /statistics-proposal/
-updated: 2026-12-02
+updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-02T19:27:06.055Z"
+  generated_at: "2026-12-17T05:42:29.873Z"
 ---
 # Statistics in the admin: later
 

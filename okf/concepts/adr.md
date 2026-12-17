@@ -3,10 +3,10 @@ type: concept
 title: "Architecture decision records"
 source: "https://developers.schellingboard.org/adr/"
 path: /adr/
-updated: 2026-12-02
+updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-02T19:27:06.050Z"
+  generated_at: "2026-12-17T05:42:29.873Z"
 ---
 # Architecture decision records
 

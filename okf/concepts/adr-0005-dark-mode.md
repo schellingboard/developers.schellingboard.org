@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0005: Dark mode via semantic tokens and a per-device cookie"
 source: "https://developers.schellingboard.org/adr/0005-dark-mode/"
 path: /adr/0005-dark-mode/
-updated: 2026-12-02
+updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-02T19:27:06.045Z"
+  generated_at: "2026-12-17T05:42:29.872Z"
 ---
 # ADR 0005: Dark mode via semantic tokens and a per-device cookie
 

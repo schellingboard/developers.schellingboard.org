@@ -10,7 +10,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.10.1">
+    <meta name="generator" content="docmd v0.10.2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <script>
@@ -27,21 +27,6 @@
       window.DOCMD_LOCALE = "";
       window.DOCMD_DEFAULT_LOCALE = "";
     </script>
-    <style>
-      html {
-        visibility: hidden;
-      }
-    </style>
-    <title>Creating and Reading GitHub Issues - SchellingBoard Developers</title>
-    
-    
-
-    <link id="site-favicon" rel="icon" href="../logo/favicon.svg?v=mx6iozme">
-    <link rel="stylesheet" href="../assets/css/docmd-main.css?v=mx6iozme">
-    
-    <link rel="stylesheet" href="../assets/css/docmd-highlight-light.css?v=mx6iozme" id="hljs-light" >
-    <link rel="stylesheet" href="../assets/css/docmd-highlight-dark.css?v=mx6iozme" id="hljs-dark" disabled>
-    
     <script>/**
  * --------------------------------------------------------------------
  * docmd : the zero-config documentation engine.
@@ -85,21 +70,28 @@
       theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    // 2. Apply to Root
+    // 2. Apply to Root immediately (before any stylesheets load — zero FOUC)
     document.documentElement.setAttribute('data-theme', theme);
 
-    // 3. Highlight.js Toggle Strategy
-    var lightLink = document.getElementById('hljs-light');
-    var darkLink = document.getElementById('hljs-dark');
-
-    if (lightLink && darkLink) {
-      if (theme === 'dark') {
-        lightLink.disabled = true;
-        darkLink.disabled = false;
-      } else {
-        lightLink.disabled = false;
-        darkLink.disabled = true;
+    // 3. Highlight.js Toggle Strategy (works both before and after <link id="hljs-*"> is parsed)
+    function syncHljs() {
+      var lightLink = document.getElementById('hljs-light');
+      var darkLink = document.getElementById('hljs-dark');
+      if (lightLink && darkLink) {
+        if (theme === 'dark') {
+          lightLink.disabled = true;
+          darkLink.disabled = false;
+        } else {
+          lightLink.disabled = false;
+          darkLink.disabled = true;
+        }
+        return true;
       }
+      return false;
+    }
+
+    if (!syncHljs()) {
+      document.addEventListener('DOMContentLoaded', syncHljs, { once: true });
     }
 
     document.documentElement.style.visibility = "visible";
@@ -108,6 +100,16 @@
     console.error('Theme init failed', e);
   }
 })();</script>
+    <title>Creating and Reading GitHub Issues - SchellingBoard Developers</title>
+    
+    
+
+    <link id="site-favicon" rel="icon" href="../logo/favicon.svg?v=mxr4ubct">
+    <link rel="stylesheet" href="../assets/css/docmd-main.css?v=mxr4ubct">
+    
+    <link rel="stylesheet" href="../assets/css/docmd-highlight-light.css?v=mxr4ubct" id="hljs-light" >
+    <link rel="stylesheet" href="../assets/css/docmd-highlight-dark.css?v=mxr4ubct" id="hljs-dark" disabled>
+    
     
 <meta name="description" content="Developer documentation for SchellingBoard: setup, coding and testing guidelines, architecture decisions and the release process.">
 <link rel="canonical" href="https://developers.schellingboard.org/github-issues/">
@@ -127,11 +129,11 @@
 
 
 
-<link rel="stylesheet" href="../assets/css/docmd-git.css?v=mx6iozme" >
-<link rel="stylesheet" href="../assets/css/docmd-openapi.css?v=mx6iozme" >
+<link rel="stylesheet" href="../assets/css/docmd-git.css?v=mxr4ubct" >
+<link rel="stylesheet" href="../assets/css/docmd-openapi.css?v=mxr4ubct" >
 
     
-      <link rel="stylesheet" href="../assets/css/docmd-overrides.css?v=mx6iozme">
+      <link rel="stylesheet" href="../assets/css/docmd-overrides.css?v=mxr4ubct">
     
     
   </head>
@@ -501,7 +503,7 @@
   stroke-linejoin="round"
 >
   <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
 </svg>
 
           
@@ -672,7 +674,7 @@
   stroke-linejoin="round"
 >
   <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
 </svg>
 
           
@@ -705,8 +707,8 @@
   stroke-linejoin="round"
 >
   <ellipse cx="12" cy="5" rx="9" ry="3" />
-  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-  <path d="M3 12A9 3 0 0 0 21 12" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
 </svg>
 
           
@@ -1768,7 +1770,7 @@
                             
                           </li>
                         
-                          <li class="breadcrumb-item active" aria-current=&quot;page&quot;>
+                          <li class="breadcrumb-item active" aria-current="page">
                             
                               <span>GitHub issues</span>
                             
@@ -1909,16 +1911,16 @@ GraphQL API (<code>gh api graphql</code>).</p>
 </code></pre>
 <h2 id="creating-and-reading-github-issues-ids-needed-for-mutations" class="docmd-heading"><a href="#creating-and-reading-github-issues-ids-needed-for-mutations" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>IDs needed for mutations</h2>
 <p>Repo id, issue type ids, and the Priority field/option ids (stable, but re-fetch if unsure):</p>
-<pre class="hljs"><code class="language-bash">gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span><span class="hljs-string">&#039;
-{ repository(owner: &quot;schellingboard&quot;, name: &quot;schellingboard&quot;) {
-    id
-    issueTypes(first: 10) { nodes { id name } }
-} }&#039;</span>
+<pre class="hljs"><code class="language-bash">gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span>&#039;
+{ <span class="hljs-title function_">repository</span>(owner<span class="hljs-operator">:</span> <span class="hljs-string">&quot;schellingboard&quot;</span>, name<span class="hljs-operator">:</span> <span class="hljs-string">&quot;schellingboard&quot;</span>) {
+    <span class="hljs-keyword">id</span>
+    <span class="hljs-title function_">issueTypes</span>(first<span class="hljs-operator">:</span> <span class="hljs-number">10</span>) { nodes { <span class="hljs-keyword">id</span> name } }
+} }&#039;
 
-gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span><span class="hljs-string">&#039;
-{ repository(owner: &quot;schellingboard&quot;, name: &quot;schellingboard&quot;) {
-    issueFields(first: 20) { nodes { ... on IssueFieldSingleSelect { id name options { id name } } } }
-} }&#039;</span>
+gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span>&#039;
+{ <span class="hljs-title function_">repository</span>(owner<span class="hljs-operator">:</span> <span class="hljs-string">&quot;schellingboard&quot;</span>, name<span class="hljs-operator">:</span> <span class="hljs-string">&quot;schellingboard&quot;</span>) {
+    <span class="hljs-title function_">issueFields</span>(first<span class="hljs-operator">:</span> <span class="hljs-number">20</span>) { nodes { ... on IssueFieldSingleSelect { <span class="hljs-keyword">id</span> name options { <span class="hljs-keyword">id</span> name } } } }
+} }&#039;
 </code></pre>
 <p>Known values as of 2026-09-29 (double-check if a query above disagrees):</p>
 <div class="table-wrapper"><table>
@@ -1968,13 +1970,13 @@ gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-oper
 </tbody>
 </table>
 </div><h2 id="creating-and-reading-github-issues-creating-an-issue-with-type-and-priority-set" class="docmd-heading"><a href="#creating-and-reading-github-issues-creating-an-issue-with-type-and-priority-set" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Creating an issue with type and priority set</h2>
-<pre class="hljs"><code class="language-bash">gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span><span class="hljs-string">&#039;
-mutation($repo: ID!, $title: String!, $body: String!, $type: ID!, $prioField: ID!, $prioOpt: ID!) {
-  createIssue(input: {
-    repositoryId: $repo, title: $title, body: $body, issueTypeId: $type,
-    issueFields: [{ fieldId: $prioField, singleSelectOptionId: $prioOpt }]
+<pre class="hljs"><code class="language-bash">gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span>&#039;
+<span class="hljs-title function_">mutation</span>(<span class="hljs-variable">$repo</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>, <span class="hljs-variable">$title</span><span class="hljs-operator">:</span> String<span class="hljs-operator">!</span>, <span class="hljs-variable">$body</span><span class="hljs-operator">:</span> String<span class="hljs-operator">!</span>, <span class="hljs-variable">$type</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>, <span class="hljs-variable">$prioField</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>, <span class="hljs-variable">$prioOpt</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>) {
+  <span class="hljs-title function_">createIssue</span>(input<span class="hljs-operator">:</span> {
+    repositoryId<span class="hljs-operator">:</span> <span class="hljs-variable">$repo</span>, title<span class="hljs-operator">:</span> <span class="hljs-variable">$title</span>, body<span class="hljs-operator">:</span> <span class="hljs-variable">$body</span>, issueTypeId<span class="hljs-operator">:</span> <span class="hljs-variable">$type</span>,
+    issueFields<span class="hljs-operator">:</span> [{ fieldId<span class="hljs-operator">:</span> <span class="hljs-variable">$prioField</span>, singleSelectOptionId<span class="hljs-operator">:</span> <span class="hljs-variable">$prioOpt</span> }]
   }) { issue { number url } }
-}&#039;</span> \
+}&#039; \
   <span class="hljs-operator">-</span>f repo<span class="hljs-operator">=</span>R_kgDOUhaF9Q \
   <span class="hljs-operator">-</span>f title<span class="hljs-operator">=</span><span class="hljs-string">&quot;Issue title&quot;</span> \
   <span class="hljs-operator">-</span>f body<span class="hljs-operator">=</span><span class="hljs-string">&quot;$(cat body.md)&quot;</span> \
@@ -1988,16 +1990,16 @@ mutation($repo: ID!, $title: String!, $body: String!, $type: ID!, $prioField: ID
 </code></pre>
 <p>Then:</p>
 <pre class="hljs"><code class="language-bash"><span class="hljs-comment"># Type</span>
-gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span><span class="hljs-string">&#039;
-mutation($issue: ID!, $type: ID!) {
-  updateIssueIssueType(input: { issueId: $issue, issueTypeId: $type }) { issue { number } }
-}&#039;</span> <span class="hljs-operator">-</span>f issue<span class="hljs-operator">=&lt;</span>issue <span class="hljs-keyword">node</span> <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span> <span class="hljs-operator">-</span>f <span class="hljs-keyword">type</span><span class="hljs-operator">=&lt;</span><span class="hljs-keyword">type</span> <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span>
+gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span>&#039;
+<span class="hljs-title function_">mutation</span>(<span class="hljs-variable">$issue</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>, <span class="hljs-variable">$type</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>) {
+  <span class="hljs-title function_">updateIssueIssueType</span>(input<span class="hljs-operator">:</span> { issueId<span class="hljs-operator">:</span> <span class="hljs-variable">$issue</span>, issueTypeId<span class="hljs-operator">:</span> <span class="hljs-variable">$type</span> }) { issue { number } }
+}&#039; <span class="hljs-operator">-</span>f issue<span class="hljs-operator">=&lt;</span>issue <span class="hljs-keyword">node</span> <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span> <span class="hljs-operator">-</span>f <span class="hljs-keyword">type</span><span class="hljs-operator">=&lt;</span><span class="hljs-keyword">type</span> <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span>
 
 <span class="hljs-comment"># Priority</span>
-gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span><span class="hljs-string">&#039;
-mutation($issue: ID!, $field: ID!, $opt: ID!) {
-  setIssueFieldValue(input: { issueId: $issue, issueFields: [{ fieldId: $field, singleSelectOptionId: $opt }] }) { issue { number } }
-}&#039;</span> <span class="hljs-operator">-</span>f issue<span class="hljs-operator">=&lt;</span>issue <span class="hljs-keyword">node</span> <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span> <span class="hljs-operator">-</span>f field<span class="hljs-operator">=</span>IFSS_kgDOAs8wdA <span class="hljs-operator">-</span>f opt<span class="hljs-operator">=&lt;</span>priority option <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span>
+gh api graphql <span class="hljs-operator">-</span>f query<span class="hljs-operator">=</span>&#039;
+<span class="hljs-title function_">mutation</span>(<span class="hljs-variable">$issue</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>, <span class="hljs-variable">$field</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>, <span class="hljs-variable">$opt</span><span class="hljs-operator">:</span> ID<span class="hljs-operator">!</span>) {
+  <span class="hljs-title function_">setIssueFieldValue</span>(input<span class="hljs-operator">:</span> { issueId<span class="hljs-operator">:</span> <span class="hljs-variable">$issue</span>, issueFields<span class="hljs-operator">:</span> [{ fieldId<span class="hljs-operator">:</span> <span class="hljs-variable">$field</span>, singleSelectOptionId<span class="hljs-operator">:</span> <span class="hljs-variable">$opt</span> }] }) { issue { number } }
+}&#039; <span class="hljs-operator">-</span>f issue<span class="hljs-operator">=&lt;</span>issue <span class="hljs-keyword">node</span> <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span> <span class="hljs-operator">-</span>f field<span class="hljs-operator">=</span>IFSS_kgDOAs8wdA <span class="hljs-operator">-</span>f opt<span class="hljs-operator">=&lt;</span>priority option <span class="hljs-keyword">id</span><span class="hljs-operator">&gt;</span>
 </code></pre>
 <h2 id="creating-and-reading-github-issues-body-format-conventions" class="docmd-heading"><a href="#creating-and-reading-github-issues-body-format-conventions" class="heading-anchor" aria-label="Permalink to this section"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2-icon lucide-link-2"><path d="M9 17H7A5 5 0 0 1 7 7h2m6 0h2a5 5 0 1 1 0 10h-2m-7-5h8"/></svg></a>Body format conventions</h2>
 <p>Match existing issues’ style:</p>
@@ -2245,16 +2247,14 @@ mutation($issue: ID!, $field: ID!, $opt: ID!) {
       </div>
       
       
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.1","buildTime":"2026-12-02T19:27:03.505Z","buildDate":"2026-12-02","buildYear":"2026","gitCommit":"5f5897b5","gitBranch":"main"},"DOCMD_VERSION":"0.10.1","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-02","GIT_COMMIT":"5f5897b5","GIT_BRANCH":"main","git":{"commit":"5f5897b5","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"Creating and Reading GitHub Issues","slug":"/github-issues/","path":"github-issues/index.html"},"frontmatter":{"title":"Creating and Reading GitHub Issues","_git":{"lastUpdated":"2026-10-30T09:32:35.000Z","lastUpdatedTimestamp":1793352755000,"commits":[{"hash":"2d0794bfefd5b9a071eed8de323799137ac78be3","shortHash":"2d0794bf","author":"Omar Kohl","timestamp":1793352755000,"date":"2026-10-30T09:32:35.000Z","message":"feat(web): sign-in screens replace the Next pages","avatarUrl":""},{"hash":"415f84b064c1b212dd98afba40820868642bf8d0","shortHash":"415f84b0","author":"Omar Kohl","timestamp":1793221960000,"date":"2026-10-28T21:12:40.000Z","message":"style: wrap markdown at 100 columns with prettier","avatarUrl":""},{"hash":"4c4cea5e5f92f2b666b461e31db458f0bd1aa6dc","shortHash":"4c4cea5e","author":"Omar Kohl","timestamp":1791096323000,"date":"2026-10-04T06:45:23.000Z","message":"docs: always pass -R to gh issue/pr commands","avatarUrl":""},{"hash":"c33daa3d4ce8766f737d3b12150bb6ef08391548","shortHash":"c33daa3d","author":"Omar Kohl","timestamp":1790713791000,"date":"2026-09-29T20:29:51.000Z","message":"docs: refresh GitHub issue field IDs","avatarUrl":""},{"hash":"518ce8dbd64d1cb02c668733c4c53086c1361405","shortHash":"518ce8db","author":"Omar Kohl","timestamp":1789885892000,"date":"2026-09-20T06:31:32.000Z","message":"chore: point every link at schellingboard/schellingboard","avatarUrl":""}]}}};</script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.2","buildTime":"2026-12-17T05:42:27.340Z","buildDate":"2026-12-17","buildYear":"2026","gitCommit":"bd522daa","gitBranch":"main"},"DOCMD_VERSION":"0.10.2","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-17","GIT_COMMIT":"bd522daa","GIT_BRANCH":"main","git":{"commit":"bd522daa","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"Creating and Reading GitHub Issues","slug":"/github-issues/","path":"github-issues/index.html"},"frontmatter":{"title":"Creating and Reading GitHub Issues","_git":{"lastUpdated":"2026-10-30T09:32:35.000Z","lastUpdatedTimestamp":1793352755000,"commits":[{"hash":"2d0794bfefd5b9a071eed8de323799137ac78be3","shortHash":"2d0794bf","author":"Omar Kohl","timestamp":1793352755000,"date":"2026-10-30T09:32:35.000Z","message":"feat(web): sign-in screens replace the Next pages","avatarUrl":""},{"hash":"415f84b064c1b212dd98afba40820868642bf8d0","shortHash":"415f84b0","author":"Omar Kohl","timestamp":1793221960000,"date":"2026-10-28T21:12:40.000Z","message":"style: wrap markdown at 100 columns with prettier","avatarUrl":""},{"hash":"4c4cea5e5f92f2b666b461e31db458f0bd1aa6dc","shortHash":"4c4cea5e","author":"Omar Kohl","timestamp":1791096323000,"date":"2026-10-04T06:45:23.000Z","message":"docs: always pass -R to gh issue/pr commands","avatarUrl":""},{"hash":"c33daa3d4ce8766f737d3b12150bb6ef08391548","shortHash":"c33daa3d","author":"Omar Kohl","timestamp":1790713791000,"date":"2026-09-29T20:29:51.000Z","message":"docs: refresh GitHub issue field IDs","avatarUrl":""},{"hash":"518ce8dbd64d1cb02c668733c4c53086c1361405","shortHash":"518ce8db","author":"Omar Kohl","timestamp":1789885892000,"date":"2026-09-20T06:31:32.000Z","message":"chore: point every link at schellingboard/schellingboard","avatarUrl":""}]}}};</script>
       
-      <script src="../assets/js/docmd-runtime.js?v=mx6iozme"></script>
-      <script src="../assets/js/docmd-main.js?v=mx6iozme"></script>
-      
-      <script src="../assets/js/docmd-git.js?v=mx6iozme"></script>
-      <script src="../assets/js/docmd-image-lightbox.js?v=mx6iozme" ></script>
-<script src="../assets/js/vendor/minisearch.js?v=mx6iozme" ></script>
-<script src="../assets/js/docmd-search.js?v=mx6iozme" ></script>
-<script src="../assets/js/docmd-git.js?v=mx6iozme" ></script>
+      <script src="../assets/js/docmd-runtime.js?v=mxr4ubct" defer></script>
+      <script src="../assets/js/docmd-main.js?v=mxr4ubct" defer></script>
+      <script src="../assets/js/docmd-image-lightbox.js?v=mxr4ubct" ></script>
+<script src="../assets/js/vendor/minisearch.js?v=mxr4ubct" ></script>
+<script src="../assets/js/docmd-search.js?v=mxr4ubct" ></script>
+<script src="../assets/js/docmd-git.js?v=mxr4ubct" ></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-show-confidence="false" data-show-filters="true"
@@ -2332,7 +2332,7 @@ mutation($issue: ID!, $field: ID!, $opt: ID!) {
 <script>window.__git_config={"repo":null,"branch":"main","editLink":false,"lastUpdated":true,"commitHistory":true,"maxCommits":5,"dateFormat":"relative"};window.__git_i18n={"lastUpdated":"Last updated","recentCommits":"Recent commits","viewCommitHistory":"View commit history","editOnGitHub":"Edit on GitHub","editOnGitLab":"Edit on GitLab","editOnBitbucket":"Edit on Bitbucket","editThisPage":"Edit this page","justNow":"just now","minutesAgo":"{n}m ago","hoursAgo":"{n}h ago","daysAgo":"{n}d ago"}</script>
       
         <script
-          src="../assets/js/likec4-embed.js?v=mx6iozme"></script>
+          src="../assets/js/likec4-embed.js?v=mxr4ubct" defer></script>
         
       
       

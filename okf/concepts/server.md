@@ -3,10 +3,10 @@ type: concept
 title: "The server and the API"
 source: "https://developers.schellingboard.org/server/"
 path: /server/
-updated: 2026-12-02
+updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-02T19:27:06.055Z"
+  generated_at: "2026-12-17T05:42:29.873Z"
 ---
 # The server and the API
 
@@ -53,7 +53,8 @@ A use case writes in `deps.uow.run(async (tx) => …)` (`server/kernel/unit-of-w
 transaction, which a throw or a failure `Result` rolls back. Inside it, read and write through `tx`,
 never through `deps.repos`: their writes wait for the lock `tx` holds, and their reads do not see
 its rows. `tx.record(change)` logs a change with the state, addressed to the audience `audienceOf`
-(`packages/domain/src/change.ts`) gives (add a case for each new type; `none` is for changes logged
+(`packages/domain/src/change.ts`) gives (add a case for each new type; `program` reaches everyone
+who may read the event, `insiders` only its members, hosts and admins; `none` is for changes logged
 only for reactions, which no feed viewer sees) and marked with the request's `Idempotency-Key`, if
 any; after commit, each change goes to the `subscribeToChanges` subscribers in `seq` order, the jobs
 loop among them. Keep I/O to other systems, such as mail, out of the callback. `uow.read` runs
@@ -115,6 +116,16 @@ no password and is no site admin; otherwise it answers `joined: false` unless th
 verified as that guest (`people/application/join-links.ts`).
 `POST /admin/events/{id}/guests/{guestId}/join-link` returns the token once;
 `POST /admin/events/{id}/join-links/mail` mails new links.
+
+## Event access
+
+[ADR 0022](adr/0022-event-access-and-people-scope.md) has the decisions.
+`eventAccess(request, event)` (`server/http/event-access.ts`) answers `none`, `program` or `insider`
+from the read setting, the `/e/<token>` cookies and membership. `eventGate`
+(`server/http/event-gate.ts`) is the one place that applies it to `GET`s: a rule per path says which
+event it is about and which tier it needs, and a refusal is `403` `event.noAccess` or
+`event.peopleHidden`. A new read route that shows the program or people needs a rule there, and a
+test per role. `GET /events` lists only readable events.
 
 ## The feed and the snapshot
 

@@ -10,7 +10,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.10.1">
+    <meta name="generator" content="docmd v0.10.2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <script>
@@ -27,21 +27,6 @@
       window.DOCMD_LOCALE = "";
       window.DOCMD_DEFAULT_LOCALE = "";
     </script>
-    <style>
-      html {
-        visibility: hidden;
-      }
-    </style>
-    <title>ADR 0004: Dev fake clock for time-traveling event phases - SchellingBoard Developers</title>
-    
-    
-
-    <link id="site-favicon" rel="icon" href="../../logo/favicon.svg?v=mx6iozme">
-    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mx6iozme">
-    
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mx6iozme" id="hljs-light" >
-    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mx6iozme" id="hljs-dark" disabled>
-    
     <script>/**
  * --------------------------------------------------------------------
  * docmd : the zero-config documentation engine.
@@ -85,21 +70,28 @@
       theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    // 2. Apply to Root
+    // 2. Apply to Root immediately (before any stylesheets load — zero FOUC)
     document.documentElement.setAttribute('data-theme', theme);
 
-    // 3. Highlight.js Toggle Strategy
-    var lightLink = document.getElementById('hljs-light');
-    var darkLink = document.getElementById('hljs-dark');
-
-    if (lightLink && darkLink) {
-      if (theme === 'dark') {
-        lightLink.disabled = true;
-        darkLink.disabled = false;
-      } else {
-        lightLink.disabled = false;
-        darkLink.disabled = true;
+    // 3. Highlight.js Toggle Strategy (works both before and after <link id="hljs-*"> is parsed)
+    function syncHljs() {
+      var lightLink = document.getElementById('hljs-light');
+      var darkLink = document.getElementById('hljs-dark');
+      if (lightLink && darkLink) {
+        if (theme === 'dark') {
+          lightLink.disabled = true;
+          darkLink.disabled = false;
+        } else {
+          lightLink.disabled = false;
+          darkLink.disabled = true;
+        }
+        return true;
       }
+      return false;
+    }
+
+    if (!syncHljs()) {
+      document.addEventListener('DOMContentLoaded', syncHljs, { once: true });
     }
 
     document.documentElement.style.visibility = "visible";
@@ -108,6 +100,16 @@
     console.error('Theme init failed', e);
   }
 })();</script>
+    <title>ADR 0004: Dev fake clock for time-traveling event phases - SchellingBoard Developers</title>
+    
+    
+
+    <link id="site-favicon" rel="icon" href="../../logo/favicon.svg?v=mxr4ubct">
+    <link rel="stylesheet" href="../../assets/css/docmd-main.css?v=mxr4ubct">
+    
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-light.css?v=mxr4ubct" id="hljs-light" >
+    <link rel="stylesheet" href="../../assets/css/docmd-highlight-dark.css?v=mxr4ubct" id="hljs-dark" disabled>
+    
     
 <meta name="description" content="Developer documentation for SchellingBoard: setup, coding and testing guidelines, architecture decisions and the release process.">
 <link rel="canonical" href="https://developers.schellingboard.org/adr/0004-dev-fake-clock/">
@@ -127,11 +129,11 @@
 
 
 
-<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mx6iozme" >
-<link rel="stylesheet" href="../../assets/css/docmd-openapi.css?v=mx6iozme" >
+<link rel="stylesheet" href="../../assets/css/docmd-git.css?v=mxr4ubct" >
+<link rel="stylesheet" href="../../assets/css/docmd-openapi.css?v=mxr4ubct" >
 
     
-      <link rel="stylesheet" href="../../assets/css/docmd-overrides.css?v=mx6iozme">
+      <link rel="stylesheet" href="../../assets/css/docmd-overrides.css?v=mxr4ubct">
     
     
   </head>
@@ -501,7 +503,7 @@
   stroke-linejoin="round"
 >
   <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
 </svg>
 
           
@@ -672,7 +674,7 @@
   stroke-linejoin="round"
 >
   <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
 </svg>
 
           
@@ -705,8 +707,8 @@
   stroke-linejoin="round"
 >
   <ellipse cx="12" cy="5" rx="9" ry="3" />
-  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-  <path d="M3 12A9 3 0 0 0 21 12" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
 </svg>
 
           
@@ -1792,7 +1794,7 @@
                             
                           </li>
                         
-                          <li class="breadcrumb-item active" aria-current=&quot;page&quot;>
+                          <li class="breadcrumb-item active" aria-current="page">
                             
                               <span>0004: Dev fake clock for time-traveling event phases</span>
                             
@@ -2245,16 +2247,14 @@ Fine for phase testing.</li>
       </div>
       
       
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.1","buildTime":"2026-12-02T19:27:03.505Z","buildDate":"2026-12-02","buildYear":"2026","gitCommit":"5f5897b5","gitBranch":"main"},"DOCMD_VERSION":"0.10.1","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-02","GIT_COMMIT":"5f5897b5","GIT_BRANCH":"main","git":{"commit":"5f5897b5","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"ADR 0004: Dev fake clock for time-traveling event phases","slug":"/adr/0004-dev-fake-clock/","path":"adr/0004-dev-fake-clock/index.html"},"frontmatter":{"title":"ADR 0004: Dev fake clock for time-traveling event phases","_git":{"lastUpdated":"2026-10-30T09:32:35.000Z","lastUpdatedTimestamp":1793352755000,"commits":[{"hash":"2d0794bfefd5b9a071eed8de323799137ac78be3","shortHash":"2d0794bf","author":"Omar Kohl","timestamp":1793352755000,"date":"2026-10-30T09:32:35.000Z","message":"feat(web): sign-in screens replace the Next pages","avatarUrl":""},{"hash":"415f84b064c1b212dd98afba40820868642bf8d0","shortHash":"415f84b0","author":"Omar Kohl","timestamp":1793221960000,"date":"2026-10-28T21:12:40.000Z","message":"style: wrap markdown at 100 columns with prettier","avatarUrl":""},{"hash":"5ff9241f6e21f4bf30b9ad8889ef4f97dff23b53","shortHash":"5ff9241f","author":"Omar Kohl","timestamp":1791810604000,"date":"2026-10-12T13:10:04.000Z","message":"refactor: the Next pages live under /legacy","avatarUrl":""},{"hash":"bb202ece81dc998db540fb0b52d69f2444dccaf7","shortHash":"bb202ece","author":"Omar Kohl","timestamp":1791810603000,"date":"2026-10-12T13:10:03.000Z","message":"feat: limit failed logins with token buckets that trust only configured proxies","avatarUrl":""},{"hash":"5fa93aeb8ef6514ff4d35a47e7c4fd18151a4f63","shortHash":"5fa93aeb","author":"Claude","timestamp":1791105032000,"date":"2026-10-04T09:10:32.000Z","message":"feat(api): kernel and /api/v1 skeleton with a health route","avatarUrl":""}]}}};</script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.2","buildTime":"2026-12-17T05:42:27.340Z","buildDate":"2026-12-17","buildYear":"2026","gitCommit":"bd522daa","gitBranch":"main"},"DOCMD_VERSION":"0.10.2","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-17","GIT_COMMIT":"bd522daa","GIT_BRANCH":"main","git":{"commit":"bd522daa","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"ADR 0004: Dev fake clock for time-traveling event phases","slug":"/adr/0004-dev-fake-clock/","path":"adr/0004-dev-fake-clock/index.html"},"frontmatter":{"title":"ADR 0004: Dev fake clock for time-traveling event phases","_git":{"lastUpdated":"2026-10-30T09:32:35.000Z","lastUpdatedTimestamp":1793352755000,"commits":[{"hash":"2d0794bfefd5b9a071eed8de323799137ac78be3","shortHash":"2d0794bf","author":"Omar Kohl","timestamp":1793352755000,"date":"2026-10-30T09:32:35.000Z","message":"feat(web): sign-in screens replace the Next pages","avatarUrl":""},{"hash":"415f84b064c1b212dd98afba40820868642bf8d0","shortHash":"415f84b0","author":"Omar Kohl","timestamp":1793221960000,"date":"2026-10-28T21:12:40.000Z","message":"style: wrap markdown at 100 columns with prettier","avatarUrl":""},{"hash":"5ff9241f6e21f4bf30b9ad8889ef4f97dff23b53","shortHash":"5ff9241f","author":"Omar Kohl","timestamp":1791810604000,"date":"2026-10-12T13:10:04.000Z","message":"refactor: the Next pages live under /legacy","avatarUrl":""},{"hash":"bb202ece81dc998db540fb0b52d69f2444dccaf7","shortHash":"bb202ece","author":"Omar Kohl","timestamp":1791810603000,"date":"2026-10-12T13:10:03.000Z","message":"feat: limit failed logins with token buckets that trust only configured proxies","avatarUrl":""},{"hash":"5fa93aeb8ef6514ff4d35a47e7c4fd18151a4f63","shortHash":"5fa93aeb","author":"Claude","timestamp":1791105032000,"date":"2026-10-04T09:10:32.000Z","message":"feat(api): kernel and /api/v1 skeleton with a health route","avatarUrl":""}]}}};</script>
       
-      <script src="../../assets/js/docmd-runtime.js?v=mx6iozme"></script>
-      <script src="../../assets/js/docmd-main.js?v=mx6iozme"></script>
-      
-      <script src="../../assets/js/docmd-git.js?v=mx6iozme"></script>
-      <script src="../../assets/js/docmd-image-lightbox.js?v=mx6iozme" ></script>
-<script src="../../assets/js/vendor/minisearch.js?v=mx6iozme" ></script>
-<script src="../../assets/js/docmd-search.js?v=mx6iozme" ></script>
-<script src="../../assets/js/docmd-git.js?v=mx6iozme" ></script>
+      <script src="../../assets/js/docmd-runtime.js?v=mxr4ubct" defer></script>
+      <script src="../../assets/js/docmd-main.js?v=mxr4ubct" defer></script>
+      <script src="../../assets/js/docmd-image-lightbox.js?v=mxr4ubct" ></script>
+<script src="../../assets/js/vendor/minisearch.js?v=mxr4ubct" ></script>
+<script src="../../assets/js/docmd-search.js?v=mxr4ubct" ></script>
+<script src="../../assets/js/docmd-git.js?v=mxr4ubct" ></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-show-confidence="false" data-show-filters="true"
@@ -2332,7 +2332,7 @@ Fine for phase testing.</li>
 <script>window.__git_config={"repo":null,"branch":"main","editLink":false,"lastUpdated":true,"commitHistory":true,"maxCommits":5,"dateFormat":"relative"};window.__git_i18n={"lastUpdated":"Last updated","recentCommits":"Recent commits","viewCommitHistory":"View commit history","editOnGitHub":"Edit on GitHub","editOnGitLab":"Edit on GitLab","editOnBitbucket":"Edit on Bitbucket","editThisPage":"Edit this page","justNow":"just now","minutesAgo":"{n}m ago","hoursAgo":"{n}h ago","daysAgo":"{n}d ago"}</script>
       
         <script
-          src="../../assets/js/likec4-embed.js?v=mx6iozme"></script>
+          src="../../assets/js/likec4-embed.js?v=mxr4ubct" defer></script>
         
       
       

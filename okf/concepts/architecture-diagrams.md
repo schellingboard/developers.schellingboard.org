@@ -3,10 +3,10 @@ type: concept
 title: Diagrams
 source: "https://developers.schellingboard.org/architecture/diagrams/"
 path: /architecture/diagrams/
-updated: 2026-12-02
+updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-02T19:27:06.051Z"
+  generated_at: "2026-12-17T05:42:29.873Z"
 ---
 # Diagrams
 

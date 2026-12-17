@@ -1,12 +1,12 @@
 {
-  "okf_version": "0.10.1",
+  "okf_version": "1.0.0",
   "bundle": {
     "name": "schellingboard-developers",
     "title": "SchellingBoard Developers",
     "description": "",
     "url": "https://developers.schellingboard.org",
     "generated_by": "@docmd/plugin-okf",
-    "generated_at": "2026-12-02T19:27:06.056Z",
+    "generated_at": "2026-12-17T05:42:29.876Z",
     "default_type": "concept"
   },
   "stats": {

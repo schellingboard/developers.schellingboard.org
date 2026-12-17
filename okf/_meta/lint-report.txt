@@ -60,7 +60,6 @@
 [WARN] orphan-concept adr-0018-api-review-for-5-0  (no inbound links)
 [WARN] orphan-concept adr-0020-side-panel-for-linked-views  (no inbound links)
 [WARN] orphan-concept adr-0021-forms-in-the-side-panel  (no inbound links)
-[WARN] orphan-concept adr-0022-event-access-and-people-scope  (no inbound links)
 [WARN] orphan-concept adr-0024-sign-in-through-a-proxy  (no inbound links)
 [WARN] orphan-concept adr  (no inbound links)
 [WARN] orphan-concept architecture  (no inbound links)

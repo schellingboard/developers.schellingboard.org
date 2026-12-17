@@ -10,7 +10,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="generator" content="docmd v0.10.1">
+    <meta name="generator" content="docmd v0.10.2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <script>
@@ -27,21 +27,6 @@
       window.DOCMD_LOCALE = "";
       window.DOCMD_DEFAULT_LOCALE = "";
     </script>
-    <style>
-      html {
-        visibility: hidden;
-      }
-    </style>
-    <title>Statistics in the admin: figures - SchellingBoard Developers</title>
-    
-    
-
-    <link id="site-favicon" rel="icon" href="../logo/favicon.svg?v=mx6iozme">
-    <link rel="stylesheet" href="../assets/css/docmd-main.css?v=mx6iozme">
-    
-    <link rel="stylesheet" href="../assets/css/docmd-highlight-light.css?v=mx6iozme" id="hljs-light" >
-    <link rel="stylesheet" href="../assets/css/docmd-highlight-dark.css?v=mx6iozme" id="hljs-dark" disabled>
-    
     <script>/**
  * --------------------------------------------------------------------
  * docmd : the zero-config documentation engine.
@@ -85,21 +70,28 @@
       theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    // 2. Apply to Root
+    // 2. Apply to Root immediately (before any stylesheets load — zero FOUC)
     document.documentElement.setAttribute('data-theme', theme);
 
-    // 3. Highlight.js Toggle Strategy
-    var lightLink = document.getElementById('hljs-light');
-    var darkLink = document.getElementById('hljs-dark');
-
-    if (lightLink && darkLink) {
-      if (theme === 'dark') {
-        lightLink.disabled = true;
-        darkLink.disabled = false;
-      } else {
-        lightLink.disabled = false;
-        darkLink.disabled = true;
+    // 3. Highlight.js Toggle Strategy (works both before and after <link id="hljs-*"> is parsed)
+    function syncHljs() {
+      var lightLink = document.getElementById('hljs-light');
+      var darkLink = document.getElementById('hljs-dark');
+      if (lightLink && darkLink) {
+        if (theme === 'dark') {
+          lightLink.disabled = true;
+          darkLink.disabled = false;
+        } else {
+          lightLink.disabled = false;
+          darkLink.disabled = true;
+        }
+        return true;
       }
+      return false;
+    }
+
+    if (!syncHljs()) {
+      document.addEventListener('DOMContentLoaded', syncHljs, { once: true });
     }
 
     document.documentElement.style.visibility = "visible";
@@ -108,6 +100,16 @@
     console.error('Theme init failed', e);
   }
 })();</script>
+    <title>Statistics in the admin: figures - SchellingBoard Developers</title>
+    
+    
+
+    <link id="site-favicon" rel="icon" href="../logo/favicon.svg?v=mxr4ubct">
+    <link rel="stylesheet" href="../assets/css/docmd-main.css?v=mxr4ubct">
+    
+    <link rel="stylesheet" href="../assets/css/docmd-highlight-light.css?v=mxr4ubct" id="hljs-light" >
+    <link rel="stylesheet" href="../assets/css/docmd-highlight-dark.css?v=mxr4ubct" id="hljs-dark" disabled>
+    
     
 <meta name="description" content="Developer documentation for SchellingBoard: setup, coding and testing guidelines, architecture decisions and the release process.">
 <link rel="canonical" href="https://developers.schellingboard.org/statistics/">
@@ -127,11 +129,11 @@
 
 
 
-<link rel="stylesheet" href="../assets/css/docmd-git.css?v=mx6iozme" >
-<link rel="stylesheet" href="../assets/css/docmd-openapi.css?v=mx6iozme" >
+<link rel="stylesheet" href="../assets/css/docmd-git.css?v=mxr4ubct" >
+<link rel="stylesheet" href="../assets/css/docmd-openapi.css?v=mxr4ubct" >
 
     
-      <link rel="stylesheet" href="../assets/css/docmd-overrides.css?v=mx6iozme">
+      <link rel="stylesheet" href="../assets/css/docmd-overrides.css?v=mxr4ubct">
     
     
   </head>
@@ -501,7 +503,7 @@
   stroke-linejoin="round"
 >
   <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
 </svg>
 
           
@@ -672,7 +674,7 @@
   stroke-linejoin="round"
 >
   <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
 </svg>
 
           
@@ -705,8 +707,8 @@
   stroke-linejoin="round"
 >
   <ellipse cx="12" cy="5" rx="9" ry="3" />
-  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-  <path d="M3 12A9 3 0 0 0 21 12" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
 </svg>
 
           
@@ -2249,16 +2251,14 @@ Not built: a count of members who switched notifications off after receiving the
       </div>
       
       
-      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.1","buildTime":"2026-12-02T19:27:03.505Z","buildDate":"2026-12-02","buildYear":"2026","gitCommit":"5f5897b5","gitBranch":"main"},"DOCMD_VERSION":"0.10.1","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-02","GIT_COMMIT":"5f5897b5","GIT_BRANCH":"main","git":{"commit":"5f5897b5","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"Statistics in the admin: figures","slug":"/statistics/","path":"statistics/index.html"},"frontmatter":{"title":"Statistics in the admin: figures","_git":{"lastUpdated":"2026-11-07T19:54:52.000Z","lastUpdatedTimestamp":1794081292000,"commits":[{"hash":"1e5af7433e52661da3408e76a608d31d28930a16","shortHash":"1e5af743","author":"Omar Kohl","timestamp":1794081292000,"date":"2026-11-07T19:54:52.000Z","message":"feat: statistics figures as explained cards with labelled axes","avatarUrl":""},{"hash":"824c24b91965aa23a090703f3048a81e64027cb2","shortHash":"824c24b9","author":"Omar Kohl","timestamp":1794077320000,"date":"2026-11-07T18:48:40.000Z","message":"feat: statistics as their own area in the admin","avatarUrl":""},{"hash":"bf940573a29132ea8a7704dc0628a291a4d86155","shortHash":"bf940573","author":"Omar Kohl","timestamp":1794073602000,"date":"2026-11-07T17:46:42.000Z","message":"feat: profiles, comments and notifications sections in the statistics","avatarUrl":""},{"hash":"9a0a22beaecf150eae3d72e3d98da27b6ee66519","shortHash":"9a0a22be","author":"Omar Kohl","timestamp":1794072228000,"date":"2026-11-07T17:23:48.000Z","message":"feat: 1-on-1s section in the statistics","avatarUrl":""},{"hash":"c50a22104a3b68c37736481b7a7d4991c909e29c","shortHash":"c50a2210","author":"Omar Kohl","timestamp":1794070885000,"date":"2026-11-07T17:01:25.000Z","message":"feat: locations and schedule section in the statistics","avatarUrl":""}]}}};</script>
+      <script>window.__DOCMD_VARIABLES__ = {"docmd":{"version":"0.10.2","buildTime":"2026-12-17T05:42:27.340Z","buildDate":"2026-12-17","buildYear":"2026","gitCommit":"bd522daa","gitBranch":"main"},"DOCMD_VERSION":"0.10.2","BUILD_YEAR":"2026","BUILD_DATE":"2026-12-17","GIT_COMMIT":"bd522daa","GIT_BRANCH":"main","git":{"commit":"bd522daa","branch":"main"},"site":{"title":"SchellingBoard Developers","base":"/"},"page":{"title":"Statistics in the admin: figures","slug":"/statistics/","path":"statistics/index.html"},"frontmatter":{"title":"Statistics in the admin: figures","_git":{"lastUpdated":"2026-11-07T19:54:52.000Z","lastUpdatedTimestamp":1794081292000,"commits":[{"hash":"1e5af7433e52661da3408e76a608d31d28930a16","shortHash":"1e5af743","author":"Omar Kohl","timestamp":1794081292000,"date":"2026-11-07T19:54:52.000Z","message":"feat: statistics figures as explained cards with labelled axes","avatarUrl":""},{"hash":"824c24b91965aa23a090703f3048a81e64027cb2","shortHash":"824c24b9","author":"Omar Kohl","timestamp":1794077320000,"date":"2026-11-07T18:48:40.000Z","message":"feat: statistics as their own area in the admin","avatarUrl":""},{"hash":"bf940573a29132ea8a7704dc0628a291a4d86155","shortHash":"bf940573","author":"Omar Kohl","timestamp":1794073602000,"date":"2026-11-07T17:46:42.000Z","message":"feat: profiles, comments and notifications sections in the statistics","avatarUrl":""},{"hash":"9a0a22beaecf150eae3d72e3d98da27b6ee66519","shortHash":"9a0a22be","author":"Omar Kohl","timestamp":1794072228000,"date":"2026-11-07T17:23:48.000Z","message":"feat: 1-on-1s section in the statistics","avatarUrl":""},{"hash":"c50a22104a3b68c37736481b7a7d4991c909e29c","shortHash":"c50a2210","author":"Omar Kohl","timestamp":1794070885000,"date":"2026-11-07T17:01:25.000Z","message":"feat: locations and schedule section in the statistics","avatarUrl":""}]}}};</script>
       
-      <script src="../assets/js/docmd-runtime.js?v=mx6iozme"></script>
-      <script src="../assets/js/docmd-main.js?v=mx6iozme"></script>
-      
-      <script src="../assets/js/docmd-git.js?v=mx6iozme"></script>
-      <script src="../assets/js/docmd-image-lightbox.js?v=mx6iozme" ></script>
-<script src="../assets/js/vendor/minisearch.js?v=mx6iozme" ></script>
-<script src="../assets/js/docmd-search.js?v=mx6iozme" ></script>
-<script src="../assets/js/docmd-git.js?v=mx6iozme" ></script>
+      <script src="../assets/js/docmd-runtime.js?v=mxr4ubct" defer></script>
+      <script src="../assets/js/docmd-main.js?v=mxr4ubct" defer></script>
+      <script src="../assets/js/docmd-image-lightbox.js?v=mxr4ubct" ></script>
+<script src="../assets/js/vendor/minisearch.js?v=mxr4ubct" ></script>
+<script src="../assets/js/docmd-search.js?v=mxr4ubct" ></script>
+<script src="../assets/js/docmd-git.js?v=mxr4ubct" ></script>
 
   <!-- Search Modal (Injected by @docmd/plugin-search) -->
   <div id="docmd-search-modal" class="docmd-search-modal" style="display: none;" data-show-confidence="false" data-show-filters="true"
@@ -2336,7 +2336,7 @@ Not built: a count of members who switched notifications off after receiving the
 <script>window.__git_config={"repo":null,"branch":"main","editLink":false,"lastUpdated":true,"commitHistory":true,"maxCommits":5,"dateFormat":"relative"};window.__git_i18n={"lastUpdated":"Last updated","recentCommits":"Recent commits","viewCommitHistory":"View commit history","editOnGitHub":"Edit on GitHub","editOnGitLab":"Edit on GitLab","editOnBitbucket":"Edit on Bitbucket","editThisPage":"Edit this page","justNow":"just now","minutesAgo":"{n}m ago","hoursAgo":"{n}h ago","daysAgo":"{n}d ago"}</script>
       
         <script
-          src="../assets/js/likec4-embed.js?v=mx6iozme"></script>
+          src="../assets/js/likec4-embed.js?v=mxr4ubct" defer></script>
         
       
       
