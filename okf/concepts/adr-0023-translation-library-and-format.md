@@ -6,7 +6,7 @@ path: /adr/0023-translation-library-and-format/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T06:28:57.389Z"
+  generated_at: "2026-12-17T19:18:30.235Z"
 ---
 # ADR 0023: Lingui, ICU messages and `.po` catalogs
 

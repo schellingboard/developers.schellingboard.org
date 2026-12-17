@@ -6,7 +6,7 @@ path: /adr/0009-standalone-repository-in-own-org/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T06:28:57.388Z"
+  generated_at: "2026-12-17T19:18:30.234Z"
 ---
 # ADR 0009: Move to a standalone repo in new schellingboard GitHub org
 

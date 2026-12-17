@@ -6,7 +6,7 @@ path: /demo/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T06:28:57.389Z"
+  generated_at: "2026-12-17T19:18:30.236Z"
 ---
 # The public demo
 
@@ -34,6 +34,9 @@ from importing it.
   the abuse contact. Closing shrinks it to one line (warning and countdown) and is remembered in
   `sessionStorage`, as most links load a new page; **Show info** expands it again. It sets the CSS
   variable `--top-inset` to its visible height; the app's fixed bars take their offset from it.
+- **Visits**: `server/demo/visits.ts` reports arrivals to GoatCounter, only on
+  `demo.schellingboard.org` and never the page or its query string. See
+  [Visitor counts](documentation.md#visitor-counts).
 
 ## Daily reset
 

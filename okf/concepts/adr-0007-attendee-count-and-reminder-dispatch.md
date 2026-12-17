@@ -6,7 +6,7 @@ path: /adr/0007-attendee-count-and-reminder-dispatch/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T06:28:57.388Z"
+  generated_at: "2026-12-17T19:18:30.234Z"
 ---
 # ADR 0007: Attendee count storage and in-process reminder dispatch
 

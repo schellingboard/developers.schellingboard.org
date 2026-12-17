@@ -4449,6 +4449,9 @@ from importing it.
   the abuse contact. Closing shrinks it to one line (warning and countdown) and is remembered in
   `sessionStorage`, as most links load a new page; **Show info** expands it again. It sets the CSS
   variable `--top-inset` to its visible height; the app's fixed bars take their offset from it.
+- **Visits**: `server/demo/visits.ts` reports arrivals to GoatCounter, only on
+  `demo.schellingboard.org` and never the page or its query string. See
+  [Visitor counts](documentation.md#visitor-counts).
 
 ## Daily reset
 
@@ -4492,6 +4495,23 @@ The split of audiences is the point: attendees and organizers read the first, co
 second, and nobody should land on the wrong one. Keeping the developer docs unversioned and the user
 docs versioned follows from the same split — user docs must describe the release someone is running,
 while developer docs must describe the branch they are working on.
+
+## Visitor counts
+
+The three sites and the [public demo](demo.md) report to one GoatCounter site,
+[schellingboard.goatcounter.com](https://schellingboard.goatcounter.com/). Each path starts with its
+host name; filter the dashboard on `docs.schellingboard.org` to see one site.
+
+- `scripts/goatcounter.js` is the script of all three sites; each build script copies it. It also
+  counts docmd's in-page navigation. `make docs` and `make docs-dev` do not copy it, so the preview
+  shows a harmless 404. The diagram explorer is not counted.
+- It loads a pinned `count.js` with an integrity hash. To update, take both from
+  [GoatCounter's version list](https://www.goatcounter.com/help/countjs-versions).
+- The demo sends one fixed path per arrival from `server/demo/visits.ts`, because its URLs can hold
+  tokens and search text.
+- The app itself must never contain a tracker: organizers host it for their own attendees.
+
+To leave out your own visits, add your IP address under _Ignore IPs_ in the GoatCounter settings.
 
 ## The public docs site
 
@@ -5669,8 +5689,9 @@ minor release, so `v3.2.1` republishes the `3.2` documentation.
      `tests/fixtures/upgrade/releases.json` entry. `make test` fails until the entry exists, and
      being inside the tag, patch releases branched off it get it too. See
      [Release-upgrade tests](testing.md#release-upgrade-tests).
-   - **Screenshots**: compare the changelog against `docs/screenshots/`. A changed screen, a new
-     feature with a UI, or a footer version shown in a shot means a recapture. Run
+   - **Screenshots**: compare the changelog against `docs/screenshots/`. Recapture a shot only when
+     something noteworthy in it changed: a new feature, a different layout, a control that moved or
+     was renamed. A new version in the footer or a small spacing change is not a reason. Run
      `make screenshots ARGS="name ..."` for the affected shots, or all after broad UI changes, and
      review the images. Add shots for new UI features to `scripts/screenshots/shots.ts`. See
      [`docs/screenshots/README.md`](https://github.com/schellingboard/schellingboard/blob/main/docs/screenshots/README.md).

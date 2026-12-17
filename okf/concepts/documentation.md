@@ -6,7 +6,7 @@ path: /documentation/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T06:28:57.389Z"
+  generated_at: "2026-12-17T19:18:30.236Z"
 ---
 # Documentation and the sites
 
@@ -22,6 +22,23 @@ The split of audiences is the point: attendees and organizers read the first, co
 second, and nobody should land on the wrong one. Keeping the developer docs unversioned and the user
 docs versioned follows from the same split — user docs must describe the release someone is running,
 while developer docs must describe the branch they are working on.
+
+## Visitor counts
+
+The three sites and the [public demo](demo.md) report to one GoatCounter site,
+[schellingboard.goatcounter.com](https://schellingboard.goatcounter.com/). Each path starts with its
+host name; filter the dashboard on `docs.schellingboard.org` to see one site.
+
+- `scripts/goatcounter.js` is the script of all three sites; each build script copies it. It also
+  counts docmd's in-page navigation. `make docs` and `make docs-dev` do not copy it, so the preview
+  shows a harmless 404. The diagram explorer is not counted.
+- It loads a pinned `count.js` with an integrity hash. To update, take both from
+  [GoatCounter's version list](https://www.goatcounter.com/help/countjs-versions).
+- The demo sends one fixed path per arrival from `server/demo/visits.ts`, because its URLs can hold
+  tokens and search text.
+- The app itself must never contain a tracker: organizers host it for their own attendees.
+
+To leave out your own visits, add your IP address under _Ignore IPs_ in the GoatCounter settings.
 
 ## The public docs site
 

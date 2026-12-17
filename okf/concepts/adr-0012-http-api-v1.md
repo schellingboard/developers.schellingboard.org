@@ -6,7 +6,7 @@ path: /adr/0012-http-api-v1/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T06:28:57.388Z"
+  generated_at: "2026-12-17T19:18:30.235Z"
 ---
 # ADR 0012: A versioned HTTP API in the Next process
 

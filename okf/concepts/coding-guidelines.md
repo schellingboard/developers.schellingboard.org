@@ -6,7 +6,7 @@ path: /coding-guidelines/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T06:28:57.389Z"
+  generated_at: "2026-12-17T19:18:30.236Z"
 ---
 # Coding Guidelines
 
