@@ -6,7 +6,7 @@ path: /adr/0016-remaining-screen-families/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T05:42:29.873Z"
+  generated_at: "2026-12-17T06:28:57.389Z"
 ---
 # ADR 0016: The remaining screen families
 

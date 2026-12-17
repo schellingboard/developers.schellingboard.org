@@ -6,7 +6,7 @@ path: /adr/0014-change-feed-and-snapshot/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T05:42:29.873Z"
+  generated_at: "2026-12-17T06:28:57.389Z"
 ---
 # ADR 0014: The change feed and the snapshot
 
@@ -55,6 +55,7 @@ it, including `version` where the row has one, so a form opened from the replica
 | Room unavailability    | `unavailability.added`, `unavailability.removed`           | event              |
 | Shared moment          | `moment.changed`, `moment.deleted` (also for a day delete) | event              |
 | Event guest (public)   | `guest.joined`, `guest.changed`, `guest.left`              | event              |
+| Attendee label         | `label.changed` (with who wears it), `label.deleted`       | insiders (0022)    |
 | Meeting                | `meeting.changed`, `meeting.deleted`                       | guests: the two    |
 | Own meeting slots      | `availability.changed`                                     | guests: the owner  |
 | Meeting point          | `meetingPoint.changed`, `meetingPoint.deleted`             | event              |

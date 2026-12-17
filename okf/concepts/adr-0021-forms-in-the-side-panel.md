@@ -6,7 +6,7 @@ path: /adr/0021-forms-in-the-side-panel/
 updated: 2026-12-17
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T05:42:29.873Z"
+  generated_at: "2026-12-17T06:28:57.389Z"
 ---
 # ADR 0021: Create and edit forms open in the side panel
 
