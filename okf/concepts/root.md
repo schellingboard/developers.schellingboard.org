@@ -6,7 +6,7 @@ path: /
 updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-18T07:36:57.922Z"
+  generated_at: "2026-12-18T08:04:09.472Z"
 ---
 # SchellingBoard developer documentation
 

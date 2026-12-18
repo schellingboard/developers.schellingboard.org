@@ -6,7 +6,7 @@ path: /web-app/
 updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-18T07:36:57.925Z"
+  generated_at: "2026-12-18T08:04:09.475Z"
 ---
 # The web app (`apps/web`)
 
@@ -30,8 +30,9 @@ TanStack Router, styled with Tailwind and the colour tokens in `styles/tokens.cs
   has params or scheduling has started, else to `/{slug}/proposals`; `app/event-landing.tsx`),
   `/{slug}/schedule` (the schedule), `/{slug}/proposals/**` (list, quick voting, new, edit;
   `/{slug}/proposals/:id` opens the proposal panel), the session forms, `/{slug}/meetings`,
-  `/guests/**`, `/settings` (with its Account security section; `/account-security` redirects to
-  `/settings#security`), `/notifications`, `/auth/login`, `/auth/reset`, `/login` (the site
+  `/{slug}/people/**`, `/guests/**` (old addresses: into an event's people page; `/guests/edit` is
+  the profile form), `/settings` (with its Account security section; `/account-security` redirects
+  to `/settings#security`), `/notifications`, `/auth/login`, `/auth/reset`, `/login` (the site
   password, open to visitors without the cookie; `POST /api/v1/auth/site`) (`app/account-pages.tsx`)
   and `/admin/**` (`app/admin-pages.tsx`). Anything else is "Page not found".
 
@@ -153,7 +154,7 @@ opening). A viewer change closes the feed and opens the event again.
 
 Unit tests sit next to the code (`*.test.ts(x)`) and run in the `web` Vitest project under happy-dom
 as part of `make test`. Components are tested with `@testing-library/react` and `user-event`
-(cleanup is registered in `src/test-setup.ts`), through roles and names, never styling. Screens are
+(cleanup is registered in `src/test-setup.tsx`), through roles and names, never styling. Screens are
 covered by the E2E suite; there is no browser component runner.
 
 ## Opening a panel and closing it

@@ -6,7 +6,7 @@ path: /adr/0013-unit-of-work/
 updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-18T07:36:57.923Z"
+  generated_at: "2026-12-18T08:04:09.474Z"
 ---
 # ADR 0013: The unit of work
 

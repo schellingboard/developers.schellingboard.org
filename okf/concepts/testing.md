@@ -6,7 +6,7 @@ path: /testing/
 updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-18T07:36:57.925Z"
+  generated_at: "2026-12-18T08:04:09.475Z"
 ---
 # Testing
 
@@ -423,5 +423,5 @@ for, not how well it checks it.
 ## Test data
 
 Each E2E run starts from a clean database with 3 events (Alpha/Beta/Gamma) in different phases, plus
-pre-created proposals, sessions, users, and auth. See `tests/reset-database.ts` for details. Auth
-helpers: `tests/helpers/auth.ts` (`login`, `loginAndGoto`).
+pre-created proposals, sessions, users, and auth. See `scripts/seed/seed-database.ts` for details.
+Auth helpers: `tests/e2e/helpers/auth.ts` (`login`, `loginAndGoto`).

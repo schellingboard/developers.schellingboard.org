@@ -4991,9 +4991,8 @@ build enforces today are in [Architecture rules](architecture-rules.md).
    AUTH_SECRET=<generated via openssl rand -base64 32>
    ```
 
-   See [Environment variables](#environment-variables) below for all options. Note: `AUTH_SECRET` is
-   required only when `SITE_PASSWORD` is set or guests protect their name (it signs their session
-   cookies). Omitting this file uses sensible defaults.
+   See [Environment variables](#environment-variables) below for all options. Without `AUTH_SECRET`,
+   nobody can sign in, the seeded site admin included.
 
 3. (Optional) Seed the database with test data:
 
@@ -5061,9 +5060,9 @@ See
 [Configuration](https://docs.schellingboard.org/self-hosting/configuration/#environment-variables)
 for the full list and descriptions.
 
-For local development, `DATABASE_URL` is the only required variable — unlike Docker, no default is
-provided (e.g. `file:./data.db`). `AUTH_SECRET` is additionally required when `SITE_PASSWORD` is set
-or guests protect their name (it signs their session cookies); generate one with:
+For local development, `DATABASE_URL` defaults to `file:./data.db`. `AUTH_SECRET` signs every
+sign-in cookie (site password, site admins, verified events, join links, protected names), so set it
+before signing in; generate one with:
 
 ```bash
 openssl rand -base64 32
@@ -6042,9 +6041,8 @@ sender, which is how the runner's optimistic prediction knows its command has ar
 `make arch` enforces the layout (see [Architecture rules](architecture-rules.md)): the kernel
 reaches no module, HTTP code or framework, even indirectly; `application/` imports no HTTP,
 framework or `db/` code beyond the container's types, and never calls the container; a module is
-imported only through its `module.ts`, by other modules, tests and `app/` alike; `app/` reaches
-`server/` only through `module.ts`, `composition.ts`, the kernel and `http/app.ts`; `server/` never
-imports `app/`; `packages/api-client` imports only `openapi-fetch`.
+imported only through its `module.ts`, by other modules and tests alike; `server/feed/` loads no
+`db/` code; nothing imports `apps/web`; `packages/api-client` imports only `openapi-fetch`.
 
 ## Testing
 
@@ -6122,7 +6120,7 @@ most have a chart. The same page serves a past event after an upgrade.
 | sessions             | start/end; no creation time   | origin derived ([ADR 0019](adr/0019-statistics.md#session-origin)) |
 | rsvps                | no                            | no RSVP timeline, no cancellations                                 |
 | attendee count       | —                             | host-reported, nullable (NULL = not reported)                      |
-| comments, likes      | `created_time`                | profile comments have no event: scope by profile's membership      |
+| comments, likes      | `created_time`                | profile comments carry their event                                 |
 | meetings             | `created_at`, `responded_at`  | `responded_at` = last status change; expired derived               |
 | meeting availability | slot                          | who offered how much                                               |
 | notifications        | `created_at`, `read_at`       | read rate per type; guests can delete them                         |
@@ -6260,8 +6258,7 @@ deleted. Comments per day. Comments per author (histogram). The most discussed p
 sessions are a column in their tables, not a separate list. Comments by an excluded host and
 comments on filtered sessions or proposals leave; a deleted comment keeps no author, so only its
 target filters it. Deleted counts only tombstones: a deleted comment without replies is removed from
-the database. Profile comments have no event, so on a multi-event site they count in every event the
-member belongs to. Section absent when the event has no comments.
+the database. Section absent when the event has no comments.
 
 ### 9. Notifications
 
@@ -6692,8 +6689,8 @@ for, not how well it checks it.
 ## Test data
 
 Each E2E run starts from a clean database with 3 events (Alpha/Beta/Gamma) in different phases, plus
-pre-created proposals, sessions, users, and auth. See `tests/reset-database.ts` for details. Auth
-helpers: `tests/helpers/auth.ts` (`login`, `loginAndGoto`).
+pre-created proposals, sessions, users, and auth. See `scripts/seed/seed-database.ts` for details.
+Auth helpers: `tests/e2e/helpers/auth.ts` (`login`, `loginAndGoto`).
 
 
 ---
@@ -6766,8 +6763,9 @@ TanStack Router, styled with Tailwind and the colour tokens in `styles/tokens.cs
   has params or scheduling has started, else to `/{slug}/proposals`; `app/event-landing.tsx`),
   `/{slug}/schedule` (the schedule), `/{slug}/proposals/**` (list, quick voting, new, edit;
   `/{slug}/proposals/:id` opens the proposal panel), the session forms, `/{slug}/meetings`,
-  `/guests/**`, `/settings` (with its Account security section; `/account-security` redirects to
-  `/settings#security`), `/notifications`, `/auth/login`, `/auth/reset`, `/login` (the site
+  `/{slug}/people/**`, `/guests/**` (old addresses: into an event's people page; `/guests/edit` is
+  the profile form), `/settings` (with its Account security section; `/account-security` redirects
+  to `/settings#security`), `/notifications`, `/auth/login`, `/auth/reset`, `/login` (the site
   password, open to visitors without the cookie; `POST /api/v1/auth/site`) (`app/account-pages.tsx`)
   and `/admin/**` (`app/admin-pages.tsx`). Anything else is "Page not found".
 
@@ -6889,7 +6887,7 @@ opening). A viewer change closes the feed and opens the event again.
 
 Unit tests sit next to the code (`*.test.ts(x)`) and run in the `web` Vitest project under happy-dom
 as part of `make test`. Components are tested with `@testing-library/react` and `user-event`
-(cleanup is registered in `src/test-setup.ts`), through roles and names, never styling. Screens are
+(cleanup is registered in `src/test-setup.tsx`), through roles and names, never styling. Screens are
 covered by the E2E suite; there is no browser component runner.
 
 ## Opening a panel and closing it

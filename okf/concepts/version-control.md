@@ -6,7 +6,7 @@ path: /version-control/
 updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-18T07:36:57.925Z"
+  generated_at: "2026-12-18T08:04:09.475Z"
 ---
 # Version control and pull requests
 

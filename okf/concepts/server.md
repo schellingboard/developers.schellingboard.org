@@ -6,7 +6,7 @@ path: /server/
 updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-18T07:36:57.924Z"
+  generated_at: "2026-12-18T08:04:09.475Z"
 ---
 # The server and the API
 
@@ -198,9 +198,8 @@ sender, which is how the runner's optimistic prediction knows its command has ar
 `make arch` enforces the layout (see [Architecture rules](architecture-rules.md)): the kernel
 reaches no module, HTTP code or framework, even indirectly; `application/` imports no HTTP,
 framework or `db/` code beyond the container's types, and never calls the container; a module is
-imported only through its `module.ts`, by other modules, tests and `app/` alike; `app/` reaches
-`server/` only through `module.ts`, `composition.ts`, the kernel and `http/app.ts`; `server/` never
-imports `app/`; `packages/api-client` imports only `openapi-fetch`.
+imported only through its `module.ts`, by other modules and tests alike; `server/feed/` loads no
+`db/` code; nothing imports `apps/web`; `packages/api-client` imports only `openapi-fetch`.
 
 ## Testing
 
