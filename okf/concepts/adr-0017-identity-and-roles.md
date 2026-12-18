@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0017: Identity and roles"
 source: "https://developers.schellingboard.org/adr/0017-identity-and-roles/"
 path: /adr/0017-identity-and-roles/
-updated: 2026-12-17
+updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T19:18:30.235Z"
+  generated_at: "2026-12-18T07:36:57.923Z"
 ---
 # ADR 0017: Identity and roles
 

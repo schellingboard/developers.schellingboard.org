@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0012: A versioned HTTP API in the Next process"
 source: "https://developers.schellingboard.org/adr/0012-http-api-v1/"
 path: /adr/0012-http-api-v1/
-updated: 2026-12-17
+updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T19:18:30.235Z"
+  generated_at: "2026-12-18T07:36:57.923Z"
 ---
 # ADR 0012: A versioned HTTP API in the Next process
 

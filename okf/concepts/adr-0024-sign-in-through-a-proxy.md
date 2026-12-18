@@ -3,10 +3,10 @@ type: concept
 title: "ADR 0024: Sign-in through a proxy"
 source: "https://developers.schellingboard.org/adr/0024-sign-in-through-a-proxy/"
 path: /adr/0024-sign-in-through-a-proxy/
-updated: 2026-12-17
+updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T19:18:30.235Z"
+  generated_at: "2026-12-18T07:36:57.924Z"
 ---
 # ADR 0024: Sign-in through a proxy
 

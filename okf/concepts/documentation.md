@@ -3,10 +3,10 @@ type: concept
 title: "Documentation and the sites"
 source: "https://developers.schellingboard.org/documentation/"
 path: /documentation/
-updated: 2026-12-17
+updated: 2026-12-18
 okf:
   generated_by: "@docmd/plugin-okf"
-  generated_at: "2026-12-17T19:18:30.236Z"
+  generated_at: "2026-12-18T07:36:57.924Z"
 ---
 # Documentation and the sites
 
@@ -22,6 +22,10 @@ The split of audiences is the point: attendees and organizers read the first, co
 second, and nobody should land on the wrong one. Keeping the developer docs unversioned and the user
 docs versioned follows from the same split — user docs must describe the release someone is running,
 while developer docs must describe the branch they are working on.
+
+The overview on [Docker Hub](https://hub.docker.com/r/schellingboard/schellingboard) comes from
+[`docs/dockerhub.md`](https://github.com/schellingboard/schellingboard/blob/main/docs/dockerhub.md),
+pasted in by hand at release time (see [Releasing](releasing.md)).
 
 ## Visitor counts
 
